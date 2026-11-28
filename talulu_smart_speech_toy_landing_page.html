@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talulu — Because they have so much to say | Smart Speech Toy & App</title>
+  <meta name="description" content="A smart toy and parent app that turn everyday play into speech practice for children aged 2–4. Designed with speech therapists." />
+
+  <!-- Google Fonts with full Latin, Cyrillic, and Kazakh script support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              DEFAULT: '#FFF8F1',
+              dark: '#F7EDE2',
+              light: '#FFFCF9',
+            },
+            coral: {
+              DEFAULT: '#FF7A59',
+              hover: '#F06442',
+              soft: '#FFE9E3',
+            },
+            sage: {
+              DEFAULT: '#8CC5A6',
+              dark: '#5E9D7C',
+              soft: '#E7F4ED',
+            },
+            navy: {
+              DEFAULT: '#1F2A44',
+              muted: '#4A5568',
+              light: '#64748B',
+            }
+          },
+          fontFamily: {
+            display: ['Nunito', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            'card': '20px',
+            'card-lg': '24px',
+          },
+          boxShadow: {
+            'warm': '0 10px 30px -5px rgba(31, 42, 68, 0.06), 0 4px 12px -2px rgba(255, 122, 89, 0.04)',
+            'warm-lg': '0 20px 45px -10px rgba(31, 42, 68, 0.10), 0 8px 20px -6px rgba(255, 122, 89, 0.08)',
+            'coral': '0 10px 24px -4px rgba(255, 122, 89, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & accessibility defaults */
+    body {
+      background-color: #FFF8F1;
+      color: #1F2A44;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* Gentle scroll-reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle floating badge animation */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSoft 4.2s ease-in-out infinite;
+    }
+
+    /* Tactile minimum button sizing */
+    .btn-tactile {
+      min-height: 52px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .btn-tactile:active {
+      transform: scale(0.98);
+    }
+
+    /* Custom FAQ accordion smooth expansion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Hide scrollbar for clean horizontal scroll areas on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy selection:bg-coral-soft selection:text-navy">
+
+  <!-- ===================================================================== -->
+  <!-- BLOCK 1: STICKY HEADER                                                -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-navy/5 transition-shadow">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Talulu Home">
+        <div class="w-10 h-10 rounded-2xl bg-coral flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <!-- Warm botanical speech-sprout SVG mark -->
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 23C19.5228 23 24 18.7467 24 13.5C24 8.25329 19.5228 4 14 4C8.47715 4 4 8.25329 4 13.5C4 15.612 4.72536 17.5634 5.95224 19.1419L4.8 23.2L9.14635 21.8693C10.6122 22.5931 12.2612 23 14 23Z" fill="white" fill-opacity="0.22"/>
+            <path d="M14 19V11.5M14 13.5C14 11.2 16.2 9.5 18.8 9.8C18.6 12.3 16.6 13.8 14 13.5ZM14 15C14 12.9 11.9 11.4 9.5 11.7C9.7 14 11.6 15.3 14 15Z" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="font-display font-extrabold text-2xl tracking-tight text-navy">talulu</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-[15px] font-medium text-navy/85" aria-label="Primary Navigation">
+        <a href="#how-it-works" data-i18n="nav_how" class="hover:text-coral transition-colors py-2">How it works</a>
+        <a href="#why-it-works" data-i18n="nav_results" class="hover:text-coral transition-colors py-2">Results</a>
+        <a href="#pricing" data-i18n="nav_pricing" class="hover:text-coral transition-colors py-2">Pricing</a>
+        <a href="#for-specialists" data-i18n="nav_specialists" class="hover:text-coral transition-colors py-2">For specialists</a>
+        <a href="#faq" data-i18n="nav_faq" class="hover:text-coral transition-colors py-2">FAQ</a>
+      </nav>
+
+      <!-- Right Controls: Language Switcher + CTA + Mobile Burger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Trilingual Switcher (RU / KZ / EN) -->
+        <div class="inline-flex items-center bg-cream-dark p-1 rounded-xl border border-navy/10 text-xs sm:text-sm font-semibold" role="group" aria-label="Language switcher">
+          <button type="button" onclick="setLanguage('ru')" data-lang-btn="ru" class="lang-btn px-2 py-1 rounded-lg transition-colors text-navy/70 hover:text-navy">RU</button>
+          <button type="button" onclick="setLanguage('kz')" data-lang-btn="kz" class="lang-btn px-2 py-1 rounded-lg transition-colors text-navy/70 hover:text-navy">KZ</button>
+          <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-lg transition-colors bg-white text-navy shadow-xs">EN</button>
+        </div>
+
+        <!-- Always-visible Coral Get Started Button -->
+        <button type="button" onclick="openOrderModal('Starter Kit — $69', 'header_get_started')"
+          class="bg-coral hover:bg-coral-hover text-white font-display font-bold text-sm sm:text-base px-4 sm:px-5 h-11 sm:h-12 rounded-2xl shadow-coral transition-all cursor-pointer whitespace-nowrap"
+          data-i18n="nav_cta">
+          Get started
+        </button>
+
+        <!-- Mobile Burger Button -->
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()"
+          class="lg:hidden w-11 h-11 rounded-2xl bg-white border border-navy/10 flex items-center justify-center text-navy hover:bg-cream-dark focus:outline-none"
+          aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg id="burger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream-light border-t border-navy/10 px-4 pt-3 pb-6 shadow-warm-lg">
+      <nav class="flex flex-col space-y-1 text-base font-semibold text-navy">
+        <a href="#how-it-works" onclick="closeMobileMenu()" data-i18n="nav_how" class="py-3 px-3 rounded-xl hover:bg-cream-dark">How it works</a>
+        <a href="#why-it-works" onclick="closeMobileMenu()" data-i18n="nav_results" class="py-3 px-3 rounded-xl hover:bg-cream-dark">Results</a>
+        <a href="#pricing" onclick="closeMobileMenu()" data-i18n="nav_pricing" class="py-3 px-3 rounded-xl hover:bg-cream-dark">Pricing</a>
+        <a href="#for-specialists" onclick="closeMobileMenu()" data-i18n="nav_specialists" class="py-3 px-3 rounded-xl hover:bg-cream-dark">For specialists</a>
+        <a href="#faq" onclick="closeMobileMenu()" data-i18n="nav_faq" class="py-3 px-3 rounded-xl hover:bg-cream-dark">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- BLOCK 2: HERO (Single Accent: Coral #FF7A59)                          -->
+    <!-- ===================================================================== -->
+    <section id="hero-section" class="pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- Offer Badge -->
+          <div class="inline-flex items-center gap-2 bg-coral-soft text-navy font-semibold text-sm px-4 py-2 rounded-full border border-coral/25">
+            <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+            <span data-i18n="hero_badge">Launch offer: −20% for the first 100 families</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-navy leading-[1.12] tracking-tight" data-i18n="hero_title">
+            Because they have so much to say.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-lg sm:text-[19px] text-navy-muted leading-relaxed max-w-xl" data-i18n="hero_sub">
+            A smart toy and parent app that turn everyday play into speech practice for children aged 2–4. Designed with speech therapists.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <button type="button" onclick="openOrderModal('Starter Kit — $69 (Launch −20%)', 'hero_primary')"
+              class="btn-tactile w-full sm:w-auto bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-lg px-7 py-3.5 rounded-2xl shadow-coral flex items-center justify-center gap-2 cursor-pointer"
+              data-i18n="hero_cta_primary">
+              Get my kit — $69
+            </button>
+
+            <a href="#demo-video" onclick="trackEvent('hero_watch_video')"
+              class="btn-tactile w-full sm:w-auto bg-white hover:bg-cream-dark text-navy font-display font-bold text-base sm:text-lg px-6 py-3.5 rounded-2xl border-2 border-navy/15 flex items-center justify-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-coral-soft text-coral flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              </span>
+              <span data-i18n="hero_cta_secondary">Watch how it works (1 min)</span>
+            </a>
+          </div>
+
+          <!-- Trust Strip Under Buttons -->
+          <div class="grid grid-cols-2 sm:grid-cols-2 gap-3 pt-3 border-t border-navy/10 text-sm font-medium text-navy/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-coral-soft text-coral flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+              <span data-i18n="trust_1">Designed with speech therapists</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-coral-soft text-coral flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+              </span>
+              <span data-i18n="trust_2">No camera in the toy</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-coral-soft text-coral flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              </span>
+              <span data-i18n="trust_3">Data protected</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-coral-soft text-coral flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </span>
+              <span data-i18n="trust_4">30-day money-back guarantee</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Column: Warm Home Moment + Floating Parent App Card -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-[24px] overflow-hidden bg-cream-dark shadow-warm-lg border-4 border-white aspect-[4/3] sm:aspect-[5/4]">
+            <!-- Warm, natural-light family play scene with soft plush toy (zero screens in child's face) -->
+            <img
+              src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1000&q=80"
+              alt="Parent and toddler playing together at home with a soft plush toy in warm natural light"
+              class="w-full h-full object-cover object-center"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x720/F7EDE2/1F2A44?text=Warm+Home+Play+with+Talulu';"
+            />
+            <!-- Subtle warm gradient overlay at bottom for legibility -->
+            <div class="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent"></div>
+
+            <!-- Toy Voice Bubble Caption inside frame -->
+            <div class="absolute top-4 left-4 sm:top-6 sm:left-6 bg-white/95 backdrop-blur-sm px-4 py-2.5 rounded-2xl shadow-warm flex items-center gap-2.5 max-w-[230px]">
+              <span class="w-3 h-3 rounded-full bg-coral shrink-0"></span>
+              <p class="text-xs sm:text-sm font-semibold text-navy leading-snug" data-i18n="hero_toy_bubble">
+                “Bear is hungry! Can you say <strong>ap-ple</strong>?”
+              </p>
+            </div>
+          </div>
+
+          <!-- Floating Parent App Progress Card -->
+          <div class="animate-float relative sm:absolute -bottom-5 sm:-bottom-6 right-0 sm:-right-3 mt-4 sm:mt-0 mx-2 sm:mx-0 bg-white rounded-[20px] p-4 sm:p-5 shadow-warm-lg border border-navy/5 max-w-xs">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-coral-soft text-coral flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-navy-light" data-i18n="hero_card_label">Talulu Parent App</p>
+                <p class="font-display font-extrabold text-lg text-navy leading-tight" data-i18n="hero_card_stat">+5 new words this week</p>
+                <p class="text-xs text-navy-muted mt-0.5" data-i18n="hero_card_words">“apple”, “more”, “go”, “bear”, “water”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 3: PROBLEM (Single Accent: Coral #FF7A59)                       -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 bg-white/75 border-y border-navy/5">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="problem_title">
+            Does this sound familiar?
+          </h2>
+          <p class="text-navy-muted mt-3" data-i18n="problem_sub">
+            Every child blooms at their own pace — yet waiting and guessing is exhausting for parents.
+          </p>
+        </div>
+
+        <!-- 4 Empathetic Parent Quote Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Card 1 -->
+          <div class="reveal bg-cream rounded-[22px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-coral-soft text-coral flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            </div>
+            <p class="text-navy font-medium text-[17px] leading-relaxed" data-i18n="prob_1">
+              “My child understands everything but says only a few words.”
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="reveal bg-cream rounded-[22px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-coral-soft text-coral flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <p class="text-navy font-medium text-[17px] leading-relaxed" data-i18n="prob_2">
+              “The speech therapist has a waiting list, and private sessions add up.”
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="reveal bg-cream rounded-[22px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-coral-soft text-coral flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <p class="text-navy font-medium text-[17px] leading-relaxed" data-i18n="prob_3">
+              “I don’t know which exercises to do at home.”
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="reveal bg-cream rounded-[22px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-coral-soft text-coral flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <p class="text-navy font-medium text-[17px] leading-relaxed" data-i18n="prob_4">
+              “When I push him to talk, we both end up in tears.”
+            </p>
+          </div>
+        </div>
+
+        <!-- Block CTA -->
+        <div class="mt-10 text-center reveal">
+          <button type="button" onclick="openSpeechCheckModal('problem_block')"
+            class="btn-tactile w-full sm:w-auto bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-lg px-8 py-3.5 rounded-2xl shadow-coral cursor-pointer"
+            data-i18n="prob_cta">
+            Take the free 2-minute speech check
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 4: SOLUTION — ONE SYSTEM, THREE PARTS (Single Accent: Sage)     -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-22 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="inline-block bg-sage-soft text-sage-dark font-bold text-sm px-4 py-1.5 rounded-full mb-3" data-i18n="sol_pill">
+            One system, three parts
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="sol_title">
+            Daily practice through play, without pressure.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Part 1: The Toy with an AI Chip -->
+          <div class="reveal bg-white rounded-[24px] p-7 border border-navy/5 shadow-warm flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-sage-soft text-sage-dark flex items-center justify-center mb-5">
+                <!-- Cute plush bear & removable AI chip SVG -->
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-display font-extrabold text-xl text-navy mb-2.5" data-i18n="sol_1_title">
+                The toy with an AI chip
+              </h3>
+              <p class="text-navy-muted leading-relaxed" data-i18n="sol_1_desc">
+                Listens, talks, and praises every attempt; the smart chip moves easily to any of our toys, so your child’s progress is never lost.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-navy/5 text-sm font-semibold text-sage-dark flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              <span data-i18n="sol_1_tag">Swappable chip across plush friends</span>
+            </div>
+          </div>
+
+          <!-- Part 2: The Parent App -->
+          <div class="reveal bg-white rounded-[24px] p-7 border border-navy/5 shadow-warm flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-sage-soft text-sage-dark flex items-center justify-center mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <h3 class="font-display font-extrabold text-xl text-navy mb-2.5" data-i18n="sol_2_title">
+                The parent app
+              </h3>
+              <p class="text-navy-muted leading-relaxed" data-i18n="sol_2_desc">
+                Tracks newly spoken words, shows gentle weekly progress, and gives you 3-minute therapist video exercises for home.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-navy/5 text-sm font-semibold text-sage-dark flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              <span data-i18n="sol_2_tag">For parents — zero screen time for toddlers</span>
+            </div>
+          </div>
+
+          <!-- Part 3: The Speech Game (Coming 2027) -->
+          <div class="reveal bg-white rounded-[24px] p-7 border border-navy/5 shadow-warm flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-sage-soft text-sage-dark flex items-center justify-center">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <span class="bg-sage-soft text-sage-dark font-bold text-xs uppercase tracking-wider px-3 py-1.5 rounded-full" data-i18n="sol_3_badge">
+                  Coming 2027
+                </span>
+              </div>
+              <h3 class="font-display font-extrabold text-xl text-navy mb-2.5" data-i18n="sol_3_title">
+                The speech game
+              </h3>
+              <p class="text-navy-muted leading-relaxed" data-i18n="sol_3_desc">
+                Warm family avatars and short everyday scenes that gently invite your child to repeat familiar words together.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-navy/5 text-sm font-semibold text-sage-dark flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              <span data-i18n="sol_3_tag">Included free for early kit owners</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 5: HOW IT WORKS — FOUR STEPS (Single Accent: Coral #FF7A59)     -->
+    <!-- ===================================================================== -->
+    <section id="how-it-works" class="py-16 sm:py-22 px-4 sm:px-6 bg-white/75 border-y border-navy/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 reveal">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="how_title">
+            How Talulu fits into your day
+          </h2>
+          <p class="text-navy-muted mt-3" data-i18n="how_sub">
+            Four simple steps — no complicated setup or rigid lesson schedules.
+          </p>
+        </div>
+
+        <!-- Horizontal Step Line on Desktop / Vertical on Mobile -->
+        <div class="relative grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6">
+          <!-- Desktop connecting horizontal line -->
+          <div class="hidden md:block absolute top-8 left-[12%] right-[12%] h-0.5 bg-coral/25" aria-hidden="true"></div>
+
+          <!-- Step 1 -->
+          <div class="reveal relative flex md:flex-col items-start md:items-center md:text-center gap-4">
+            <div class="relative z-10 w-16 h-16 rounded-2xl bg-coral text-white font-display font-extrabold text-2xl flex items-center justify-center shadow-coral shrink-0">
+              1
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-navy mb-1" data-i18n="step_1_title">Unbox & connect (3 min)</h3>
+              <p class="text-navy-muted text-base" data-i18n="step_1_desc">
+                Unbox the plush toy and pair the smart chip to your parent app in 3 minutes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal relative flex md:flex-col items-start md:items-center md:text-center gap-4">
+            <div class="relative z-10 w-16 h-16 rounded-2xl bg-coral text-white font-display font-extrabold text-2xl flex items-center justify-center shadow-coral shrink-0">
+              2
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-navy mb-1" data-i18n="step_2_title">Pick first words</h3>
+              <p class="text-navy-muted text-base" data-i18n="step_2_desc">
+                Choose your child’s starter words using our speech therapist-made plan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal relative flex md:flex-col items-start md:items-center md:text-center gap-4">
+            <div class="relative z-10 w-16 h-16 rounded-2xl bg-coral text-white font-display font-extrabold text-2xl flex items-center justify-center shadow-coral shrink-0">
+              3
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-navy mb-1" data-i18n="step_3_title">Play & talk every day</h3>
+              <p class="text-navy-muted text-base" data-i18n="step_3_desc">
+                Your child plays and chats with their toy for 10–15 joyful minutes a day.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="reveal relative flex md:flex-col items-start md:items-center md:text-center gap-4">
+            <div class="relative z-10 w-16 h-16 rounded-2xl bg-coral text-white font-display font-extrabold text-2xl flex items-center justify-center shadow-coral shrink-0">
+              4
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-navy mb-1" data-i18n="step_4_title">Celebrate weekly progress</h3>
+              <p class="text-navy-muted text-base" data-i18n="step_4_desc">
+                See new spoken words in the app and unlock fresh words and tips each week.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center reveal">
+          <button type="button" onclick="openOrderModal('Starter Kit — $69', 'how_start_today')"
+            class="btn-tactile w-full sm:w-auto bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-lg px-9 py-3.5 rounded-2xl shadow-coral cursor-pointer"
+            data-i18n="how_cta">
+            Start today
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 6: DEMO VIDEO (Single Accent: Coral #FF7A59)                    -->
+    <!-- ===================================================================== -->
+    <section id="demo-video" class="py-16 sm:py-22 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="video_title">
+            See a real family’s day with Talulu
+          </h2>
+          <p class="text-navy-muted mt-2" data-i18n="video_sub">
+            75 seconds: morning play, parent app progress, and our lead speech therapist explaining why it works.
+          </p>
+        </div>
+
+        <!-- Interactive Video Preview Card -->
+        <div class="reveal relative rounded-[24px] overflow-hidden bg-navy shadow-warm-lg border-4 border-white">
+          <div id="video-poster" class="relative aspect-video bg-cream-dark">
+            <img
+              src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1200&q=80"
+              alt="Mother and child smiling during cozy playtime at home"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/1200x675/F7EDE2/1F2A44?text=Talulu+75-Second+Family+Demo';"
+            />
+            <div class="absolute inset-0 bg-navy/35"></div>
+
+            <!-- Top Subtitle Indicator Pill -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+              <span class="bg-navy/80 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-2">
+                <span class="px-1.5 py-0.5 bg-white/20 rounded text-[11px] font-bold">CC</span>
+                <span data-i18n="video_cc_badge">Subtitles on (watch with or without sound)</span>
+              </span>
+              <span class="bg-white/90 text-navy text-xs font-bold px-3 py-1.5 rounded-full">01:15</span>
+            </div>
+
+            <!-- Center Large Play Button -->
+            <button type="button" onclick="startInteractiveDemo()" aria-label="Play 75-second demo"
+              class="absolute inset-0 m-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-coral hover:bg-coral-hover text-white shadow-coral flex items-center justify-center transition-transform hover:scale-105 cursor-pointer">
+              <svg class="w-9 h-9 sm:w-11 sm:h-11 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+              </svg>
+            </button>
+
+            <!-- Live Subtitle Caption Bar at Bottom -->
+            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-8 sm:right-8 bg-navy/90 backdrop-blur-md text-white px-4 py-3 rounded-2xl text-center">
+              <p id="video-caption-text" class="text-sm sm:text-base font-medium" data-i18n="video_caption_default">
+                “Instead of quizzing him, Talulu turns snack time into a playful back-and-forth.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Storyboard Player (Shown when user clicks Play) -->
+          <div id="video-interactive-stage" class="hidden aspect-video bg-navy text-white p-6 sm:p-10 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-coral bg-white/10 px-3 py-1 rounded-full" id="demo-scene-tag">Scene 1 of 3 · Morning Play</span>
+              <button type="button" onclick="resetInteractiveDemo()" class="text-sm text-white/75 hover:text-white underline cursor-pointer">Close preview</button>
+            </div>
+
+            <div class="my-auto text-center max-w-xl mx-auto space-y-4">
+              <div id="demo-scene-visual" class="w-16 h-16 mx-auto rounded-2xl bg-coral/20 text-coral flex items-center justify-center">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3 id="demo-scene-heading" class="font-display font-extrabold text-xl sm:text-2xl">1. Gentle prompts during play</h3>
+              <p id="demo-scene-subtitle" class="bg-white/10 px-5 py-3 rounded-2xl text-sm sm:text-base text-cream">
+                [CC] Toy: “Mmm, yummy banana! Say ba-na-na!” — Child: “Nana!” — Toy: “Yes! Ba-na-na! High five!”
+              </p>
+            </div>
+
+            <div class="flex items-center justify-center gap-3">
+              <button type="button" onclick="setDemoScene(0)" class="demo-dot px-3.5 py-1.5 rounded-xl bg-coral text-white text-xs font-bold cursor-pointer">0:00 Play</button>
+              <button type="button" onclick="setDemoScene(1)" class="demo-dot px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-bold cursor-pointer">0:28 Parent App</button>
+              <button type="button" onclick="setDemoScene(2)" class="demo-dot px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-bold cursor-pointer">0:52 Therapist</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messenger Contact Strip Below Video -->
+        <div class="mt-7 bg-white rounded-[20px] p-5 sm:p-6 border border-navy/5 shadow-warm flex flex-col sm:flex-row items-center justify-between gap-4 reveal">
+          <p class="font-display font-bold text-lg text-navy text-center sm:text-left" data-i18n="video_questions">
+            Questions? Write to us on WhatsApp or Telegram
+          </p>
+          <div class="flex flex-col sm:flex-row w-full sm:w-auto gap-3">
+            <a href="https://wa.me/77000000000?text=Hello%20Talulu!%20I%20have%20a%20question%20about%20the%20smart%20speech%20toy." target="_blank" rel="noopener"
+              onclick="trackEvent('video_whatsapp')"
+              class="btn-tactile w-full sm:w-auto bg-coral hover:bg-coral-hover text-white font-display font-bold px-6 py-3 rounded-2xl flex items-center justify-center gap-2 shadow-sm">
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://t.me/talulu_family" target="_blank" rel="noopener"
+              onclick="trackEvent('video_telegram')"
+              class="btn-tactile w-full sm:w-auto bg-cream hover:bg-cream-dark text-navy font-display font-bold px-6 py-3 rounded-2xl border-2 border-navy/15 flex items-center justify-center gap-2">
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 7: WHY IT WORKS / PROOF (Single Accent: Sage #8CC5A6)           -->
+    <!-- ===================================================================== -->
+    <section id="why-it-works" class="py-16 sm:py-22 px-4 sm:px-6 bg-white/75 border-y border-navy/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="inline-block bg-sage-soft text-sage-dark font-bold text-sm px-4 py-1.5 rounded-full mb-3" data-i18n="proof_pill">
+            Evidence-based speech methodology
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="proof_title">
+            Small daily practice beats one lesson a week.
+          </h2>
+        </div>
+
+        <!-- 3 Big Method Metric Cards (Honest clinical design benchmarks, no fabricated pilot stats) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <div class="reveal bg-cream rounded-[24px] p-7 border border-sage/30 shadow-warm text-center">
+            <p class="font-display font-black text-4xl sm:text-5xl text-sage-dark mb-2">10–15 min</p>
+            <p class="font-display font-bold text-lg text-navy" data-i18n="proof_card_1_title">Focused daily play</p>
+            <p class="text-sm text-navy-muted mt-1.5" data-i18n="proof_card_1_desc">
+              Short, joyful micro-sessions match a 2–4 year old’s natural attention span.
+            </p>
+          </div>
+
+          <div class="reveal bg-cream rounded-[24px] p-7 border border-sage/30 shadow-warm text-center">
+            <p class="font-display font-black text-4xl sm:text-5xl text-sage-dark mb-2">5–7x / wk</p>
+            <p class="font-display font-bold text-lg text-navy" data-i18n="proof_card_2_title">Consistent repetition</p>
+            <p class="text-sm text-navy-muted mt-1.5" data-i18n="proof_card_2_desc">
+              Daily exposure in familiar home routines helps passive words become spoken words.
+            </p>
+          </div>
+
+          <div class="reveal bg-cream rounded-[24px] p-7 border border-sage/30 shadow-warm text-center">
+            <p class="font-display font-black text-4xl sm:text-5xl text-sage-dark mb-2">100%</p>
+            <p class="font-display font-bold text-lg text-navy" data-i18n="proof_card_3_title">Positive reinforcement</p>
+            <p class="text-sm text-navy-muted mt-1.5" data-i18n="proof_card_3_desc">
+              Every vocal attempt is celebrated warmly — never corrected harshly or graded.
+            </p>
+          </div>
+        </div>
+
+        <!-- Short Method Explanation Card -->
+        <div class="reveal bg-sage-soft/60 rounded-[24px] p-6 sm:p-8 border border-sage/30">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-sage text-white font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+              <div>
+                <h4 class="font-display font-bold text-navy" data-i18n="method_1_t">Daily repetition</h4>
+                <p class="text-sm text-navy-muted" data-i18n="method_1_d">Target words return naturally across songs and mini-games.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-sage text-white font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+              <div>
+                <h4 class="font-display font-bold text-navy" data-i18n="method_2_t">Praise for every attempt</h4>
+                <p class="text-sm text-navy-muted" data-i18n="method_2_d">Even half-words or sounds unlock cheerful toy responses.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-sage text-white font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+              <div>
+                <h4 class="font-display font-bold text-navy" data-i18n="method_3_t">Zero pressure</h4>
+                <p class="text-sm text-navy-muted" data-i18n="method_3_d">Toys feel like a friend, removing performance anxiety.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-sage text-white font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+              <div>
+                <h4 class="font-display font-bold text-navy" data-i18n="method_4_t">Therapist-chosen words</h4>
+                <p class="text-sm text-navy-muted" data-i18n="method_4_d">Built around early-speech syllable structures in RU & KZ.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 8: COMPARISON TABLE (Single Accent: Coral #FF7A59)              -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-22 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="comp_title">
+            Why parents choose Talulu
+          </h2>
+          <p class="text-navy-muted mt-2" data-i18n="comp_sub">
+            Compare everyday speech practice options for children aged 2–4.
+          </p>
+        </div>
+
+        <!-- Responsive Comparison Card -->
+        <div class="reveal bg-white rounded-[24px] shadow-warm-lg border border-navy/5 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-navy/10 text-sm sm:text-base">
+                  <th class="py-5 px-5 font-display font-bold text-navy-muted w-1/3" data-i18n="comp_col_feature">Feature</th>
+                  <th class="py-5 px-4 font-display font-bold text-navy text-center" data-i18n="comp_col_1">Therapy once a week</th>
+                  <th class="py-5 px-4 font-display font-bold text-navy text-center" data-i18n="comp_col_2">Speech apps</th>
+                  <th class="py-5 px-4 font-display font-bold text-navy text-center" data-i18n="comp_col_3">General AI toys</th>
+                  <th class="py-5 px-5 font-display font-extrabold text-white bg-coral text-center text-lg">Talulu</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-navy/5 text-sm sm:text-[16px]">
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy" data-i18n="comp_r1">Daily practice at home</td>
+                  <td class="py-4 px-4 text-center text-navy-light font-bold">✕</td>
+                  <td class="py-4 px-4 text-center text-navy font-bold">✓</td>
+                  <td class="py-4 px-4 text-center text-navy font-bold">✓</td>
+                  <td class="py-4 px-5 text-center bg-coral-soft/60 text-coral font-extrabold text-lg">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy" data-i18n="comp_r2">Real play, not only a screen</td>
+                  <td class="py-4 px-4 text-center text-navy font-bold">✓</td>
+                  <td class="py-4 px-4 text-center text-navy-light font-bold">✕</td>
+                  <td class="py-4 px-4 text-center text-navy font-bold">✓</td>
+                  <td class="py-4 px-5 text-center bg-coral-soft/60 text-coral font-extrabold text-lg">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy" data-i18n="comp_r3">Designed with speech therapists</td>
+                  <td class="py-4 px-4 text-center text-navy font-bold">✓</td>
+                  <td class="py-4 px-4 text-center text-navy-muted" data-i18n="comp_partly">Partly</td>
+                  <td class="py-4 px-4 text-center text-navy-light font-bold">✕</td>
+                  <td class="py-4 px-5 text-center bg-coral-soft/60 text-coral font-extrabold text-lg">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy" data-i18n="comp_r4">Safe guided dialogue (no free chatbot)</td>
+                  <td class="py-4 px-4 text-center text-navy-light">—</td>
+                  <td class="py-4 px-4 text-center text-navy-light">—</td>
+                  <td class="py-4 px-4 text-center text-navy-light font-bold">✕</td>
+                  <td class="py-4 px-5 text-center bg-coral-soft/60 text-coral font-extrabold text-lg">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy" data-i18n="comp_r5">Progress report for parents</td>
+                  <td class="py-4 px-4 text-center text-navy-muted" data-i18n="comp_partly">Partly</td>
+                  <td class="py-4 px-4 text-center text-navy-muted" data-i18n="comp_partly">Partly</td>
+                  <td class="py-4 px-4 text-center text-navy-light font-bold">✕</td>
+                  <td class="py-4 px-5 text-center bg-coral-soft/60 text-coral font-extrabold text-lg">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-5 font-semibold text-navy" data-i18n="comp_r6">Monthly cost</td>
+                  <td class="py-4 px-4 text-center text-navy-muted" data-i18n="comp_cost_high">High</td>
+                  <td class="py-4 px-4 text-center text-navy-muted" data-i18n="comp_cost_med">Medium</td>
+                  <td class="py-4 px-4 text-center text-navy-muted" data-i18n="comp_cost_one">High one-time</td>
+                  <td class="py-4 px-5 text-center bg-coral-soft/60 text-coral font-extrabold" data-i18n="comp_cost_low">Low</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-9 text-center reveal">
+          <a href="#pricing" onclick="trackEvent('comparison_choose_kit')"
+            class="btn-tactile w-full sm:w-auto inline-flex items-center justify-center bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-lg px-9 py-3.5 rounded-2xl shadow-coral"
+            data-i18n="comp_cta">
+            Choose your kit
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 9: SPECIALIST ENDORSEMENTS & PILOT COMMUNITY (Accent: Sage)     -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-22 px-4 sm:px-6 bg-white/75 border-y border-navy/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="reviews_title">
+            Recommended by specialists & built with families
+          </h2>
+          <p class="text-navy-muted mt-2" data-i18n="reviews_sub">
+            Co-created with pediatric speech-language pathologists in Almaty and Astana.
+          </p>
+        </div>
+
+        <!-- Specialist Recommendations Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="reveal bg-cream rounded-[24px] p-6 sm:p-7 border border-navy/5 shadow-warm flex flex-col sm:flex-row items-start gap-5">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80"
+              alt="Speech Therapist Portrait"
+              class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shrink-0 border-2 border-white shadow-sm"
+              onerror="this.onerror=null;this.src='https://placehold.co/160x160/E7F4ED/1F2A44?text=SLP';"
+            />
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-display font-extrabold text-lg text-navy" data-i18n="spec_1_name">Aigerim S., M.Sc.</h3>
+                <span class="text-xs font-bold bg-sage-soft text-sage-dark px-2.5 py-0.5 rounded-full" data-i18n="spec_1_role">Pediatric Speech Therapist · 11 yrs</span>
+              </div>
+              <p class="text-navy-muted text-base leading-relaxed italic" data-i18n="spec_1_quote">
+                “Parents often ask what to do between weekly appointments. Talulu gives toddlers safe, structured repetition through tactile play without screens.”
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal bg-cream rounded-[24px] p-6 sm:p-7 border border-navy/5 shadow-warm flex flex-col sm:flex-row items-start gap-5">
+            <img
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80"
+              alt="Child Development Specialist Portrait"
+              class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shrink-0 border-2 border-white shadow-sm"
+              onerror="this.onerror=null;this.src='https://placehold.co/160x160/E7F4ED/1F2A44?text=SLP';"
+            />
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-display font-extrabold text-lg text-navy" data-i18n="spec_2_name">Elena K.</h3>
+                <span class="text-xs font-bold bg-sage-soft text-sage-dark px-2.5 py-0.5 rounded-full" data-i18n="spec_2_role">Early Speech & Bilingual Specialist</span>
+              </div>
+              <p class="text-navy-muted text-base leading-relaxed italic" data-i18n="spec_2_quote">
+                “Supporting both Russian and Kazakh vocabulary with gentle praise helps late talkers gain confidence right at home.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Pilot Cohort Notice (Zero fake reviews; invites families to join the first 100 pilot group) -->
+        <div class="reveal bg-sage-soft/70 rounded-[24px] p-6 sm:p-8 border border-sage/35 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-1.5 text-center md:text-left max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sage-dark">
+              <span class="w-2 h-2 rounded-full bg-sage-dark"></span>
+              <span data-i18n="pilot_badge">First 100 Families Cohort · Almaty & Astana</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-navy" data-i18n="pilot_title">
+              We publish verified parent stories only with family consent
+            </h3>
+            <p class="text-navy-muted text-base" data-i18n="pilot_desc">
+              Join our founding 100 families to receive −20% launch pricing, priority speech therapist check-ins, and direct input on new word packs.
+            </p>
+          </div>
+          <button type="button" onclick="openOrderModal('Founding Family Kit — $69 (−20%)', 'reviews_join_families')"
+            class="btn-tactile w-full md:w-auto shrink-0 bg-sage-dark hover:bg-navy text-white font-display font-extrabold text-lg px-7 py-3.5 rounded-2xl shadow-warm cursor-pointer"
+            data-i18n="reviews_cta">
+            Join these families
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 10: SAFETY AND PRIVACY (Single Accent: Sage #8CC5A6)            -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-22 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="safety_title">
+            Safe by design. Because it’s your child.
+          </h2>
+          <p class="text-navy-muted mt-2" data-i18n="safety_sub">
+            Built from the circuit board up to protect your family’s privacy and physical safety.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Safety 1 -->
+          <div class="reveal bg-white rounded-[22px] p-6 border border-navy/5 shadow-warm">
+            <div class="w-12 h-12 rounded-2xl bg-sage-soft text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-2" data-i18n="safe_1_t">No camera & physical mute</h3>
+            <p class="text-sm text-navy-muted leading-relaxed" data-i18n="safe_1_d">
+              No camera in the toy; a soft light shows exactly when the microphone listens, plus a hardware mute button.
+            </p>
+          </div>
+
+          <!-- Safety 2 -->
+          <div class="reveal bg-white rounded-[22px] p-6 border border-navy/5 shadow-warm">
+            <div class="w-12 h-12 rounded-2xl bg-sage-soft text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-2" data-i18n="safe_2_t">No free chatbot</h3>
+            <p class="text-sm text-navy-muted leading-relaxed" data-i18n="safe_2_d">
+              The toy never wanders off-script: it only speaks about therapist-approved learning topics with strict word filters.
+            </p>
+          </div>
+
+          <!-- Safety 3 -->
+          <div class="reveal bg-white rounded-[22px] p-6 border border-navy/5 shadow-warm">
+            <div class="w-12 h-12 rounded-2xl bg-sage-soft text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-2" data-i18n="safe_3_t">Encrypted in Kazakhstan</h3>
+            <p class="text-sm text-navy-muted leading-relaxed" data-i18n="safe_3_d">
+              Encrypted voice data stored locally in Kazakhstan in full compliance with data laws — delete everything in one tap.
+            </p>
+          </div>
+
+          <!-- Safety 4 -->
+          <div class="reveal bg-white rounded-[22px] p-6 border border-navy/5 shadow-warm">
+            <div class="w-12 h-12 rounded-2xl bg-sage-soft text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy mb-2" data-i18n="safe_4_t">Child-safe materials</h3>
+            <p class="text-sm text-navy-muted leading-relaxed" data-i18n="safe_4_d">
+              Hypoallergenic soft fabrics, certified toy safety standards, and securely enclosed electronics with zero small parts.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center reveal">
+          <button type="button" onclick="openPrivacyModal()" class="text-sage-dark hover:text-navy font-semibold underline underline-offset-4 text-base cursor-pointer" data-i18n="safety_link">
+            Read our full privacy promise →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 11: PRICING (Single Accent: Coral #FF7A59)                      -->
+    <!-- ===================================================================== -->
+    <section id="pricing" class="py-16 sm:py-22 px-4 sm:px-6 bg-white/75 border-y border-navy/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="price_title">
+            Simple, family-friendly pricing
+          </h2>
+          <p class="text-navy-muted mt-2" data-i18n="price_sub">
+            Start with the toy kit or unlock a full year of personalized speech plans.
+          </p>
+        </div>
+
+        <!-- 3 Pricing Cards Side by Side -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+          <!-- Card 1: Starter Kit -->
+          <div class="reveal bg-cream rounded-[24px] p-7 sm:p-8 border border-navy/10 shadow-warm flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-extrabold text-2xl text-navy" data-i18n="plan_1_name">Starter kit</h3>
+              <div class="mt-4 mb-2 flex items-baseline gap-2">
+                <span class="font-display font-black text-4xl text-navy">$69</span>
+                <span class="text-sm text-navy-muted" data-i18n="plan_one_time">one-time</span>
+              </div>
+              <p class="text-navy-muted text-base mb-6" data-i18n="plan_1_desc">
+                Toy + AI chip + starter vocabulary pack and parent setup app.
+              </p>
+              <ul class="space-y-3 text-sm text-navy/90 mb-8">
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_1_f1">Soft plush Talulu toy</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_1_f2">Removable smart AI speech chip</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_1_f3">First 30 days of full parent app free</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openOrderModal('Starter Kit — $69', 'pricing_starter')"
+              class="btn-tactile w-full bg-white hover:bg-cream-dark text-navy font-display font-extrabold text-lg py-3.5 rounded-2xl border-2 border-navy/15 cursor-pointer"
+              data-i18n="plan_1_cta">
+              Get the kit
+            </button>
+          </div>
+
+          <!-- Card 2: Kit + 12 Months (Most Popular) -->
+          <div class="reveal relative bg-white rounded-[24px] p-7 sm:p-8 border-2 border-coral shadow-warm-lg flex flex-col justify-between lg:-translate-y-2">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-coral text-white font-display font-extrabold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm whitespace-nowrap" data-i18n="plan_popular_badge">
+              Most popular
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-2xl text-navy" data-i18n="plan_2_name">Kit + 12 months</h3>
+              <div class="mt-4 mb-2 flex items-baseline gap-2.5">
+                <span class="font-display font-black text-4xl sm:text-5xl text-navy">$139</span>
+                <span class="bg-coral-soft text-coral font-bold text-xs px-2.5 py-1 rounded-full" data-i18n="plan_2_save">save $9</span>
+              </div>
+              <p class="text-navy-muted text-base mb-6" data-i18n="plan_2_desc">
+                Toy + AI chip + full parent app & therapist video plan for a whole year.
+              </p>
+              <ul class="space-y-3 text-sm text-navy/90 mb-8">
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_2_f1">Everything in Starter kit</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_2_f2">12 months of weekly therapist word packs</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_2_f3">Home exercise videos & progress reports</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_2_f4">Free 2027 Speech Game upgrade</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openOrderModal('Kit + 12 Months — $139 (Best Value)', 'pricing_best_value')"
+              class="btn-tactile w-full bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-lg py-3.5 rounded-2xl shadow-coral cursor-pointer"
+              data-i18n="plan_2_cta">
+              Get the best value
+            </button>
+          </div>
+
+          <!-- Card 3: Subscription Only -->
+          <div class="reveal bg-cream rounded-[24px] p-7 sm:p-8 border border-navy/10 shadow-warm flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-extrabold text-2xl text-navy" data-i18n="plan_3_name">Subscription only</h3>
+              <div class="mt-4 mb-2">
+                <span class="font-display font-black text-3xl sm:text-4xl text-navy">$8.99</span>
+                <span class="text-sm text-navy-muted" data-i18n="plan_3_period">/ month or $79 / year</span>
+              </div>
+              <p class="text-navy-muted text-base mb-6" data-i18n="plan_3_desc">
+                App, tutor videos, and progress tracking (for existing kit owners).
+              </p>
+              <ul class="space-y-3 text-sm text-navy/90 mb-8">
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_3_f1">Full Russian & Kazakh word library</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_3_f2">Step-by-step parent tutor videos</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-coral font-bold">✓</span> <span data-i18n="plan_3_f3">Cancel anytime in one tap</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openOrderModal('App Subscription — $8.99/mo', 'pricing_subscribe')"
+              class="btn-tactile w-full bg-white hover:bg-cream-dark text-navy font-display font-extrabold text-lg py-3.5 rounded-2xl border-2 border-navy/15 cursor-pointer"
+              data-i18n="plan_3_cta">
+              Subscribe
+            </button>
+          </div>
+        </div>
+
+        <!-- Guarantee, Kaspi Installments & B2B Link -->
+        <div class="mt-8 text-center space-y-2 reveal">
+          <p class="text-sm sm:text-base font-semibold text-navy" data-i18n="price_trust_line">
+            30-day money-back guarantee · Installments on Kaspi · Free delivery in Almaty and Astana
+          </p>
+          <p class="text-sm text-navy-muted">
+            <span data-i18n="price_b2b_prompt">Speech therapy center?</span>
+            <a href="#for-specialists" class="text-coral font-bold underline underline-offset-4 hover:text-coral-hover" data-i18n="price_b2b_link">See partner pricing.</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 12: FREE CHECKLIST LEAD MAGNET (Single Accent: Coral #FF7A59)   -->
+    <!-- ===================================================================== -->
+    <section id="free-checklist" class="py-16 sm:py-22 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal bg-white rounded-[24px] p-7 sm:p-11 border border-navy/5 shadow-warm-lg">
+          <div id="checklist-form-container">
+            <div class="max-w-2xl mb-7">
+              <span class="inline-block bg-coral-soft text-coral font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3" data-i18n="lead_pill">
+                Free PDF guide for parents
+              </span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy tracking-tight" data-i18n="lead_title">
+                Is my child a late talker? Free 2-minute checklist from speech therapists
+              </h2>
+              <p class="text-navy-muted mt-2" data-i18n="lead_sub">
+                Get age-by-age speech milestones (24, 30, 36, and 48 months) plus 5 gentle home games straight to your WhatsApp.
+              </p>
+            </div>
+
+            <!-- 3-Field Form (Max 3 fields per specification) -->
+            <form onsubmit="handleLeadSubmit(event, 'inline_checklist')" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-navy-muted mb-1.5" data-i18n="form_name">Parent’s name</label>
+                <input id="lead-name" name="name" type="text" required placeholder="Madina"
+                  class="w-full h-13 px-4 rounded-2xl bg-cream border border-navy/15 text-navy focus:outline-none focus:border-coral" />
+              </div>
+
+              <div>
+                <label for="lead-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-navy-muted mb-1.5" data-i18n="form_whatsapp">WhatsApp number</label>
+                <input id="lead-whatsapp" name="whatsapp" type="tel" required placeholder="+7 (700) 000-00-00"
+                  class="w-full h-13 px-4 rounded-2xl bg-cream border border-navy/15 text-navy focus:outline-none focus:border-coral" />
+              </div>
+
+              <div>
+                <label for="lead-age" class="block text-xs font-bold uppercase tracking-wider text-navy-muted mb-1.5" data-i18n="form_age">Child’s age</label>
+                <select id="lead-age" name="age" required
+                  class="w-full h-13 px-4 rounded-2xl bg-cream border border-navy/15 text-navy focus:outline-none focus:border-coral">
+                  <option value="1.5–2">1.5 – 2 years</option>
+                  <option value="2–3" selected>2 – 3 years</option>
+                  <option value="3–4">3 – 4 years</option>
+                  <option value="4+">4+ years</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-3 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <button type="submit"
+                  class="btn-tactile w-full sm:w-auto bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-lg px-8 py-3.5 rounded-2xl shadow-coral cursor-pointer"
+                  data-i18n="lead_cta">
+                  Send me the checklist
+                </button>
+                <p class="text-xs sm:text-sm text-navy-light" data-i18n="lead_nospam">
+                  No spam. You can unsubscribe anytime.
+                </p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Thank-You Screen with Instant Next Step & Checklist Download -->
+          <div id="checklist-thankyou" class="hidden text-center py-6 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-coral-soft text-coral flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-navy" data-i18n="ty_title">
+              Thank you! Your checklist is ready.
+            </h3>
+            <p class="text-navy-muted max-w-md mx-auto" data-i18n="ty_sub">
+              We’ll write to you on WhatsApp within 15 minutes with personalized tips for your child’s age.
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button type="button" onclick="downloadChecklistText()"
+                class="btn-tactile w-full sm:w-auto bg-coral hover:bg-coral-hover text-white font-display font-bold px-7 py-3 rounded-2xl shadow-coral cursor-pointer"
+                data-i18n="ty_download">
+                Download 2-minute checklist (.txt)
+              </button>
+              <button type="button" onclick="resetLeadForm()" class="text-sm text-navy-muted underline cursor-pointer">
+                Send to another number
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 13: FOR SPEECH THERAPISTS & CENTERS — B2B (Accent: Sage)        -->
+    <!-- ===================================================================== -->
+    <section id="for-specialists" class="py-16 sm:py-22 px-4 sm:px-6 bg-white/75 border-y border-navy/5">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal bg-cream rounded-[24px] p-7 sm:p-11 border border-sage/35 shadow-warm">
+          <div class="max-w-2xl mb-8">
+            <span class="inline-block bg-sage-soft text-sage-dark font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3" data-i18n="b2b_pill">
+              For speech therapists & centers
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="b2b_title">
+              Give your clients practice between sessions.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+            <div class="bg-white rounded-[20px] p-5 border border-navy/5">
+              <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage-dark flex items-center justify-center font-bold mb-3">01</div>
+              <h3 class="font-display font-bold text-lg text-navy mb-1" data-i18n="b2b_1_t">Progress dashboard</h3>
+              <p class="text-sm text-navy-muted" data-i18n="b2b_1_d">
+                See each child’s home practice streaks and newly attempted words before their next visit.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-[20px] p-5 border border-navy/5">
+              <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage-dark flex items-center justify-center font-bold mb-3">02</div>
+              <h3 class="font-display font-bold text-lg text-navy mb-1" data-i18n="b2b_2_t">Custom home exercises</h3>
+              <p class="text-sm text-navy-muted" data-i18n="b2b_2_d">
+                Assign target phonemes and word sets directly from your own therapy plan.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-[20px] p-5 border border-navy/5">
+              <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage-dark flex items-center justify-center font-bold mb-3">03</div>
+              <h3 class="font-display font-bold text-lg text-navy mb-1" data-i18n="b2b_3_t">From $49 / month</h3>
+              <p class="text-sm text-navy-muted" data-i18n="b2b_3_d">
+                Special partner pricing for private specialists and child development centers.
+              </p>
+            </div>
+          </div>
+
+          <button type="button" onclick="openPartnerModal()"
+            class="btn-tactile w-full sm:w-auto bg-sage-dark hover:bg-navy text-white font-display font-extrabold text-lg px-8 py-3.5 rounded-2xl shadow-warm cursor-pointer"
+            data-i18n="b2b_cta">
+            Become a partner
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 14: FAQ ACCORDION (Single Accent: Coral #FF7A59)                -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-16 sm:py-22 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10 reveal">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="faq_title">
+            Frequently asked questions
+          </h2>
+        </div>
+
+        <div class="space-y-3.5 reveal" id="faq-list">
+          <!-- FAQ 1 -->
+          <div class="accordion-item open bg-white rounded-[20px] border border-navy/5 shadow-warm">
+            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-display font-bold text-lg text-navy" data-i18n="faq_1_q">From what age can my child use it?</span>
+              <span class="accordion-icon text-coral font-bold text-2xl transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-navy-muted" data-i18n="faq_1_a">
+                Talulu is designed specifically for children aged 2–4 years, when foundational vocabulary and two-word phrases are emerging.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="accordion-item bg-white rounded-[20px] border border-navy/5 shadow-warm">
+            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-display font-bold text-lg text-navy" data-i18n="faq_2_q">Does it replace a speech therapist?</span>
+              <span class="accordion-icon text-coral font-bold text-2xl transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-navy-muted" data-i18n="faq_2_a">
+                No. Talulu is educational support, not medical treatment. It bridges the gap between sessions by giving your child joyful daily practice at home.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="accordion-item bg-white rounded-[20px] border border-navy/5 shadow-warm">
+            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-display font-bold text-lg text-navy" data-i18n="faq_3_q">Which languages does it speak?</span>
+              <span class="accordion-icon text-coral font-bold text-2xl transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-navy-muted" data-i18n="faq_3_a">
+                Russian and Kazakh at launch, with native pronunciation and culturally familiar stories for families in Kazakhstan.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="accordion-item bg-white rounded-[20px] border border-navy/5 shadow-warm">
+            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-display font-bold text-lg text-navy" data-i18n="faq_4_q">Is it safe? What does the microphone record?</span>
+              <span class="accordion-icon text-coral font-bold text-2xl transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-navy-muted" data-i18n="faq_4_a">
+                There is no camera in the toy. The microphone only activates during active play prompts (shown by a soft indicator light) and can be muted anytime with a physical button. All data is encrypted in Kazakhstan and deletable in one tap.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="accordion-item bg-white rounded-[20px] border border-navy/5 shadow-warm">
+            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-display font-bold text-lg text-navy" data-i18n="faq_5_q">What if my child doesn’t like the toy?</span>
+              <span class="accordion-icon text-coral font-bold text-2xl transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-navy-muted" data-i18n="faq_5_a">
+                You can move the removable AI chip into another Talulu character without losing any progress — and every kit is backed by our 30-day money-back guarantee.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="accordion-item bg-white rounded-[20px] border border-navy/5 shadow-warm">
+            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-display font-bold text-lg text-navy" data-i18n="faq_6_q">Does it need the internet?</span>
+              <span class="accordion-icon text-coral font-bold text-2xl transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-navy-muted" data-i18n="faq_6_a">
+                Wi-Fi is used to sync weekly word packs and progress reports to your parent app, while core play interactions work smoothly at home.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 7 -->
+          <div class="accordion-item bg-white rounded-[20px] border border-navy/5 shadow-warm">
+            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-display font-bold text-lg text-navy" data-i18n="faq_7_q">How does delivery and payment work?</span>
+              <span class="accordion-icon text-coral font-bold text-2xl transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-navy-muted" data-i18n="faq_7_a">
+                We offer installments on Kaspi as well as card payments, with free courier delivery in Almaty and Astana and fast shipping across Kazakhstan.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 8 -->
+          <div class="accordion-item bg-white rounded-[20px] border border-navy/5 shadow-warm">
+            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-display font-bold text-lg text-navy" data-i18n="faq_8_q">Can I cancel the subscription anytime?</span>
+              <span class="accordion-icon text-coral font-bold text-2xl transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-navy-muted" data-i18n="faq_8_a">
+                Yes, you can pause or cancel your app subscription anytime directly inside the parent app with zero hidden fees.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-9 text-center reveal">
+          <a href="https://wa.me/77000000000?text=Hi%20Talulu!%20I%20have%20a%20question." target="_blank" rel="noopener"
+            onclick="trackEvent('faq_whatsapp')"
+            class="btn-tactile w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-cream-dark text-navy font-display font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-2xl border-2 border-coral text-coral"
+            data-i18n="faq_cta">
+            Still have questions? Ask us on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 15: FINAL CALL TO ACTION (Single Accent: Coral #FF7A59)         -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 bg-cream-dark border-t border-navy/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal bg-white rounded-[24px] overflow-hidden shadow-warm-lg border border-navy/5 grid grid-cols-1 lg:grid-cols-12">
+          <!-- Warm Parent & Child Laughing Photo -->
+          <div class="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px]">
+            <img
+              src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80"
+              alt="Parent and child laughing warmly together"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x800/FFE9E3/1F2A44?text=Parent+%26+Child+Moment';"
+            />
+          </div>
+
+          <!-- Form & Conversion Copy -->
+          <div class="lg:col-span-7 p-7 sm:p-11 flex flex-col justify-center">
+            <div id="final-form-wrapper">
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight leading-tight" data-i18n="final_title">
+                Their first words are on the way. Let’s help them come.
+              </h2>
+              <p class="text-navy-muted mt-2 mb-6" data-i18n="final_sub">
+                Leave your number and our speech care team will answer your questions and reserve your launch kit.
+              </p>
+
+              <!-- 3-Field Form -->
+              <form onsubmit="handleFinalRequestSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  <div>
+                    <label for="final-name" class="sr-only">Name</label>
+                    <input id="final-name" type="text" required placeholder="Your name"
+                      class="w-full h-13 px-4 rounded-2xl bg-cream border border-navy/15 text-navy focus:outline-none focus:border-coral" />
+                  </div>
+                  <div>
+                    <label for="final-phone" class="sr-only">WhatsApp number</label>
+                    <input id="final-phone" type="tel" required placeholder="WhatsApp (+7...)"
+                      class="w-full h-13 px-4 rounded-2xl bg-cream border border-navy/15 text-navy focus:outline-none focus:border-coral" />
+                  </div>
+                  <div>
+                    <label for="final-age" class="sr-only">Child's age</label>
+                    <select id="final-age" required
+                      class="w-full h-13 px-4 rounded-2xl bg-cream border border-navy/15 text-navy focus:outline-none focus:border-coral">
+                      <option value="2">Child: 2 years</option>
+                      <option value="3" selected>Child: 3 years</option>
+                      <option value="4">Child: 4 years</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                  <button type="submit"
+                    class="btn-tactile w-full sm:w-auto flex-1 bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-base sm:text-lg px-6 py-3.5 rounded-2xl shadow-coral cursor-pointer"
+                    data-i18n="final_cta_1">
+                    Leave a request — we’ll call you back
+                  </button>
+                  <button type="button" onclick="openOrderModal('Starter Kit — $69', 'final_get_kit')"
+                    class="btn-tactile w-full sm:w-auto bg-white hover:bg-cream-dark text-navy font-display font-bold text-base sm:text-lg px-6 py-3.5 rounded-2xl border-2 border-navy/15 cursor-pointer"
+                    data-i18n="final_cta_2">
+                    Get my kit — $69
+                  </button>
+                </div>
+              </form>
+
+              <p class="mt-4 text-sm font-semibold text-coral flex items-center gap-2">
+                <span>★</span>
+                <span data-i18n="final_bonus">Free consultation with a speech therapist for the first 100 families</span>
+              </p>
+            </div>
+
+            <!-- Final Thank-You State -->
+            <div id="final-thankyou" class="hidden py-6 space-y-3">
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-navy" data-i18n="final_ty_title">
+                Request received!
+              </h3>
+              <p class="text-navy-muted" data-i18n="final_ty_desc">
+                We’ll write to you on WhatsApp within 15 minutes and reserve your free speech therapist consultation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BLOCK 16: FOOTER                                                      -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy text-white pt-14 pb-24 sm:pb-14 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand & Slogan -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-coral flex items-center justify-center text-white font-display font-black text-xl">t</div>
+            <span class="font-display font-extrabold text-2xl tracking-tight">talulu</span>
+          </div>
+          <p class="text-white/75 text-sm leading-relaxed" data-i18n="footer_slogan">
+            Because they have so much to say. Smart speech play designed with pediatric therapists.
+          </p>
+          <!-- Footer Language Switch -->
+          <div class="pt-2">
+            <div class="inline-flex items-center bg-white/10 p-1 rounded-xl text-xs font-semibold">
+              <button type="button" onclick="setLanguage('ru')" data-lang-btn="ru" class="lang-btn px-2.5 py-1 rounded-lg text-white/75 hover:text-white">RU</button>
+              <button type="button" onclick="setLanguage('kz')" data-lang-btn="kz" class="lang-btn px-2.5 py-1 rounded-lg text-white/75 hover:text-white">KZ</button>
+              <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-lg bg-white text-navy">EN</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Links -->
+        <div>
+          <h4 class="font-display font-bold text-base mb-3 text-white/95" data-i18n="footer_menu">Navigation</h4>
+          <ul class="space-y-2 text-sm text-white/75">
+            <li><a href="#how-it-works" class="hover:text-coral transition-colors" data-i18n="nav_how">How it works</a></li>
+            <li><a href="#why-it-works" class="hover:text-coral transition-colors" data-i18n="nav_results">Results</a></li>
+            <li><a href="#pricing" class="hover:text-coral transition-colors" data-i18n="nav_pricing">Pricing</a></li>
+            <li><a href="#for-specialists" class="hover:text-coral transition-colors" data-i18n="nav_specialists">For specialists</a></li>
+            <li><a href="#faq" class="hover:text-coral transition-colors" data-i18n="nav_faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacts -->
+        <div>
+          <h4 class="font-display font-bold text-base mb-3 text-white/95" data-i18n="footer_contacts">Contacts</h4>
+          <ul class="space-y-2 text-sm text-white/75">
+            <li><a href="https://wa.me/77000000000" target="_blank" rel="noopener" class="hover:text-coral">WhatsApp: +7 (700) 000-00-00</a></li>
+            <li><a href="https://t.me/talulu_family" target="_blank" rel="noopener" class="hover:text-coral">Telegram: @talulu_family</a></li>
+            <li><a href="mailto:hello@talulu.kz" class="hover:text-coral">hello@talulu.kz</a></li>
+            <li>Almaty & Astana, Kazakhstan</li>
+          </ul>
+        </div>
+
+        <!-- Social & Legal -->
+        <div class="space-y-4">
+          <h4 class="font-display font-bold text-base text-white/95" data-i18n="footer_follow">Follow us</h4>
+          <div class="flex items-center gap-3">
+            <!-- Instagram -->
+            <a href="#instagram" onclick="event.preventDefault();showToast('Opening @talulu.kz on Instagram')" aria-label="Instagram"
+              class="w-10 h-10 rounded-xl bg-white/10 hover:bg-coral flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#tiktok" onclick="event.preventDefault();showToast('Opening @talulu.kz on TikTok')" aria-label="TikTok"
+              class="w-10 h-10 rounded-xl bg-white/10 hover:bg-coral flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#youtube" onclick="event.preventDefault();showToast('Opening Talulu Family on YouTube')" aria-label="YouTube"
+              class="w-10 h-10 rounded-xl bg-white/10 hover:bg-coral flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/65">
+            <button type="button" onclick="openPrivacyModal()" class="hover:text-white underline cursor-pointer">Privacy policy</button>
+            <button type="button" onclick="openPrivacyModal()" class="hover:text-white underline cursor-pointer">Terms of use</button>
+            <button type="button" onclick="openPrivacyModal()" class="hover:text-white underline cursor-pointer">Parental consent</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <p>© 2026 Talulu. All rights reserved.</p>
+        <p class="font-medium text-white/80" data-i18n="footer_disclaimer">Educational support, not medical treatment.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- ALWAYS-VISIBLE CONVERSION HELPERS                                     -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. Mobile Sticky Bottom Bar (Appears after scrolling past Hero) -->
+  <div id="mobile-sticky-bar" class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white/95 backdrop-blur-md border-t border-navy/10 px-4 py-2.5 shadow-warm-lg translate-y-full transition-transform duration-300">
+    <div class="flex items-center gap-2.5">
+      <button type="button" onclick="openOrderModal('Starter Kit — $69', 'mobile_sticky_bar')"
+        class="flex-1 h-12 bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-base rounded-2xl shadow-coral cursor-pointer"
+        data-i18n="hero_cta_primary">
+        Get my kit — $69
+      </button>
+      <a href="https://wa.me/77000000000?text=Hello%20Talulu!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+        onclick="trackEvent('mobile_sticky_whatsapp')"
+        class="w-12 h-12 rounded-2xl bg-sage-soft text-sage-dark flex items-center justify-center shrink-0 border border-sage/30">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. Desktop Floating Messenger Corner Widget (WhatsApp + Telegram) -->
+  <div class="hidden sm:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
+    <div id="messenger-menu" class="hidden flex-col gap-2 bg-white p-3 rounded-2xl shadow-warm-lg border border-navy/10 mb-1">
+      <a href="https://wa.me/77000000000?text=Hello%20Talulu!" target="_blank" rel="noopener"
+        onclick="trackEvent('floating_whatsapp')"
+        class="px-4 py-2.5 rounded-xl bg-sage-soft hover:bg-sage text-navy font-semibold text-sm flex items-center gap-2 transition-colors">
+        <span>WhatsApp</span>
+      </a>
+      <a href="https://t.me/talulu_family" target="_blank" rel="noopener"
+        onclick="trackEvent('floating_telegram')"
+        class="px-4 py-2.5 rounded-xl bg-cream hover:bg-cream-dark text-navy font-semibold text-sm flex items-center gap-2 transition-colors">
+        <span>Telegram</span>
+      </a>
+    </div>
+    <button type="button" onclick="toggleFloatingMessenger()" aria-label="Message Talulu"
+      class="w-14 h-14 rounded-full bg-coral hover:bg-coral-hover text-white shadow-coral flex items-center justify-center transition-transform hover:scale-105 cursor-pointer">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MODALS (Kit Order, 2-Min Speech Check, Partner, Privacy,  -->
+  <!-- & Desktop Exit-Intent Checklist Pop-up)                               -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal Backdrop -->
+  <div id="modal-backdrop" onclick="closeAllModals()" class="hidden fixed inset-0 z-50 bg-navy/50 backdrop-blur-xs"></div>
+
+  <!-- A. Order / Reservation Modal -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="pointer-events-auto bg-white rounded-[24px] max-w-md w-full p-6 sm:p-8 shadow-warm-lg border border-navy/10 relative">
+      <button type="button" onclick="closeAllModals()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-cream text-navy font-bold hover:bg-cream-dark cursor-pointer">✕</button>
+      <div id="order-form-view">
+        <span class="inline-block bg-coral-soft text-coral font-bold text-xs px-3 py-1 rounded-full mb-2">Launch Offer −20%</span>
+        <h3 class="font-display font-extrabold text-2xl text-navy" id="order-modal-plan">Starter Kit — $69</h3>
+        <p class="text-sm text-navy-muted mt-1 mb-5">30-day money-back guarantee · Kaspi installments available · Free delivery in Almaty & Astana.</p>
+        <form onsubmit="submitOrderModal(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-muted mb-1">Parent’s name</label>
+            <input type="text" required placeholder="Amina" class="w-full h-12 px-4 rounded-2xl bg-cream border border-navy/15" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-muted mb-1">WhatsApp number</label>
+            <input type="tel" required placeholder="+7 (700) 000-00-00" class="w-full h-12 px-4 rounded-2xl bg-cream border border-navy/15" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-muted mb-1">Toy language</label>
+            <select class="w-full h-12 px-4 rounded-2xl bg-cream border border-navy/15">
+              <option value="ru-kz">Russian + Kazakh (Bilingual)</option>
+              <option value="kz">Kazakh</option>
+              <option value="ru">Russian</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-tactile w-full bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-lg py-3.5 rounded-2xl shadow-coral cursor-pointer mt-2">
+            Reserve my kit
+          </button>
+        </form>
+      </div>
+      <div id="order-success-view" class="hidden text-center py-6 space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-coral-soft text-coral flex items-center justify-center font-bold text-2xl">✓</div>
+        <h3 class="font-display font-extrabold text-2xl text-navy">Your kit is reserved!</h3>
+        <p class="text-sm text-navy-muted">We’ll write to you on WhatsApp within 15 minutes to confirm delivery and Kaspi installment options.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. Interactive 2-Minute Speech Check Modal -->
+  <div id="speech-check-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="pointer-events-auto bg-white rounded-[24px] max-w-lg w-full p-6 sm:p-8 shadow-warm-lg border border-navy/10 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeAllModals()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-cream text-navy font-bold hover:bg-cream-dark cursor-pointer">✕</button>
+      <span class="inline-block bg-coral-soft text-coral font-bold text-xs px-3 py-1 rounded-full mb-2">Free 2-Minute Check</span>
+      <h3 class="font-display font-extrabold text-2xl text-navy mb-2">Quick Speech Milestone Check</h3>
+      <p class="text-sm text-navy-muted mb-5">Answer 3 quick questions created with pediatric speech therapists:</p>
+
+      <form onsubmit="evaluateSpeechCheck(event)" class="space-y-4 text-sm">
+        <div class="bg-cream p-4 rounded-2xl">
+          <p class="font-bold text-navy mb-2">1. How old is your child?</p>
+          <select id="sc-age" class="w-full h-11 px-3 rounded-xl bg-white border border-navy/15">
+            <option value="2">24 – 30 months (2 years)</option>
+            <option value="3">30 – 36 months (2.5–3 years)</option>
+            <option value="4">36 – 48 months (3–4 years)</option>
+          </select>
+        </div>
+
+        <div class="bg-cream p-4 rounded-2xl">
+          <p class="font-bold text-navy mb-2">2. Roughly how many words does your child say spontaneously?</p>
+          <select id="sc-words" class="w-full h-11 px-3 rounded-xl bg-white border border-navy/15">
+            <option value="few">Under 20 single words or mostly gestures</option>
+            <option value="growing">20–50 words, starting to combine 2 words</option>
+            <option value="phrases">50+ words and short sentences</option>
+          </select>
+        </div>
+
+        <div class="bg-cream p-4 rounded-2xl">
+          <p class="font-bold text-navy mb-2">3. Does your child understand simple everyday requests?</p>
+          <select id="sc-comp" class="w-full h-11 px-3 rounded-xl bg-white border border-navy/15">
+            <option value="yes">Yes, understands almost everything</option>
+            <option value="sometimes">Sometimes, needs visual cues</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-tactile w-full bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-base py-3.5 rounded-2xl shadow-coral cursor-pointer">
+          See personalized summary
+        </button>
+      </form>
+
+      <div id="sc-result" class="hidden mt-5 bg-sage-soft/80 border border-sage/40 rounded-2xl p-5 space-y-3">
+        <h4 class="font-display font-extrabold text-lg text-navy" id="sc-result-title">Your child is ready for playful daily vocabulary building</h4>
+        <p class="text-sm text-navy-muted" id="sc-result-text"></p>
+        <button type="button" onclick="closeAllModals(); document.getElementById('free-checklist').scrollIntoView({behavior:'smooth'});"
+          class="w-full py-3 rounded-xl bg-navy text-white font-display font-bold text-sm cursor-pointer">
+          Get the full therapist checklist on WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. Partner / B2B Modal -->
+  <div id="partner-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="pointer-events-auto bg-white rounded-[24px] max-w-md w-full p-6 sm:p-8 shadow-warm-lg border border-navy/10 relative">
+      <button type="button" onclick="closeAllModals()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-cream text-navy font-bold cursor-pointer">✕</button>
+      <div id="partner-form-view">
+        <span class="inline-block bg-sage-soft text-sage-dark font-bold text-xs px-3 py-1 rounded-full mb-2">B2B Partner Program</span>
+        <h3 class="font-display font-extrabold text-2xl text-navy mb-1">Partner with Talulu</h3>
+        <p class="text-sm text-navy-muted mb-5">Plans from $49/month for speech therapists and developmental centers.</p>
+        <form onsubmit="submitPartnerForm(event)" class="space-y-3.5">
+          <input type="text" required placeholder="Your name" class="w-full h-12 px-4 rounded-2xl bg-cream border border-navy/15" />
+          <input type="text" required placeholder="Center or private practice name" class="w-full h-12 px-4 rounded-2xl bg-cream border border-navy/15" />
+          <input type="text" required placeholder="City (e.g., Almaty, Astana)" class="w-full h-12 px-4 rounded-2xl bg-cream border border-navy/15" />
+          <input type="tel" required placeholder="Phone / WhatsApp" class="w-full h-12 px-4 rounded-2xl bg-cream border border-navy/15" />
+          <button type="submit" class="btn-tactile w-full bg-sage-dark hover:bg-navy text-white font-display font-extrabold text-lg py-3.5 rounded-2xl cursor-pointer">
+            Request partner demo
+          </button>
+        </form>
+      </div>
+      <div id="partner-success-view" class="hidden text-center py-6 space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-sage-soft text-sage-dark flex items-center justify-center font-bold text-2xl">✓</div>
+        <h3 class="font-display font-extrabold text-2xl text-navy">Thank you!</h3>
+        <p class="text-sm text-navy-muted">Our clinical partnerships lead will contact you within 15 minutes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- D. Privacy Promise Modal -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="pointer-events-auto bg-white rounded-[24px] max-w-lg w-full p-6 sm:p-8 shadow-warm-lg border border-navy/10 relative max-h-[85vh] overflow-y-auto">
+      <button type="button" onclick="closeAllModals()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-cream text-navy font-bold cursor-pointer">✕</button>
+      <h3 class="font-display font-extrabold text-2xl text-navy mb-3">Talulu Child Safety & Privacy Promise</h3>
+      <div class="space-y-3 text-sm text-navy-muted leading-relaxed">
+        <p><strong class="text-navy">1. Zero cameras:</strong> Talulu toys contain no optical sensors or cameras of any kind.</p>
+        <p><strong class="text-navy">2. Transparent listening:</strong> A warm LED ring lights up only during active play prompts. A physical switch cuts power to the microphone immediately.</p>
+        <p><strong class="text-navy">3. Closed therapeutic dialogue:</strong> Children never interact with an open-ended internet chatbot. Every prompt is vetted by pediatric speech therapists.</p>
+        <p><strong class="text-navy">4. Local encryption & one-tap deletion:</strong> Voice snippets are encrypted in transit and at rest on servers in Kazakhstan, and parents can permanently erase all recordings in one tap.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- E. Desktop Exit-Intent Pop-up (Once per session, desktop only) -->
+  <div id="exit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="pointer-events-auto bg-white rounded-[24px] max-w-md w-full p-7 shadow-warm-lg border-2 border-coral relative">
+      <button type="button" onclick="closeAllModals()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-cream text-navy font-bold cursor-pointer">✕</button>
+      <span class="inline-block bg-coral-soft text-coral font-bold text-xs px-3 py-1 rounded-full mb-2">Free for Parents</span>
+      <h3 class="font-display font-extrabold text-2xl text-navy mb-2">
+        Before you go: get the free late-talker checklist
+      </h3>
+      <p class="text-sm text-navy-muted mb-4">
+        Created with speech therapists for ages 2–4. Sent straight to your WhatsApp in 2 minutes.
+      </p>
+      <form onsubmit="handleLeadSubmit(event, 'exit_popup')" class="space-y-3">
+        <input type="text" required placeholder="Parent’s name" class="w-full h-12 px-4 rounded-2xl bg-cream border border-navy/15" />
+        <input type="tel" required placeholder="WhatsApp number (+7...)" class="w-full h-12 px-4 rounded-2xl bg-cream border border-navy/15" />
+        <button type="submit" class="btn-tactile w-full bg-coral hover:bg-coral-hover text-white font-display font-extrabold text-base py-3.5 rounded-2xl shadow-coral cursor-pointer">
+          Send me the checklist
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast-box" class="hidden fixed top-20 right-4 z-50 bg-navy text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-warm-lg"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: TRILINGUAL I18N, ANALYTICS PIXELS & INTERACTIONS          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Trilingual Dictionary (English, Russian, Kazakh)
+    const translations = {
+      en: {
+        nav_how: "How it works",
+        nav_results: "Results",
+        nav_pricing: "Pricing",
+        nav_specialists: "For specialists",
+        nav_faq: "FAQ",
+        nav_cta: "Get started",
+        hero_badge: "Launch offer: −20% for the first 100 families",
+        hero_title: "Because they have so much to say.",
+        hero_sub: "A smart toy and parent app that turn everyday play into speech practice for children aged 2–4. Designed with speech therapists.",
+        hero_cta_primary: "Get my kit — $69",
+        hero_cta_secondary: "Watch how it works (1 min)",
+        trust_1: "Designed with speech therapists",
+        trust_2: "No camera in the toy",
+        trust_3: "Data protected",
+        trust_4: "30-day money-back guarantee",
+        hero_toy_bubble: "“Bear is hungry! Can you say <strong>ap-ple</strong>?”",
+        hero_card_label: "Talulu Parent App",
+        hero_card_stat: "+5 new words this week",
+        hero_card_words: "“apple”, “more”, “go”, “bear”, “water”",
+        problem_title: "Does this sound familiar?",
+        problem_sub: "Every child blooms at their own pace — yet waiting and guessing is exhausting for parents.",
+        prob_1: "“My child understands everything but says only a few words.”",
+        prob_2: "“The speech therapist has a waiting list, and private sessions add up.”",
+        prob_3: "“I don’t know which exercises to do at home.”",
+        prob_4: "“When I push him to talk, we both end up in tears.”",
+        prob_cta: "Take the free 2-minute speech check",
+        sol_pill: "One system, three parts",
+        sol_title: "Daily practice through play, without pressure.",
+        sol_1_title: "The toy with an AI chip",
+        sol_1_desc: "Listens, talks, and praises every attempt; the smart chip moves easily to any of our toys, so your child’s progress is never lost.",
+        sol_1_tag: "Swappable chip across plush friends",
+        sol_2_title: "The parent app",
+        sol_2_desc: "Tracks newly spoken words, shows gentle weekly progress, and gives you 3-minute therapist video exercises for home.",
+        sol_2_tag: "For parents — zero screen time for toddlers",
+        sol_3_badge: "Coming 2027",
+        sol_3_title: "The speech game",
+        sol_3_desc: "Warm family avatars and short everyday scenes that gently invite your child to repeat familiar words together.",
+        sol_3_tag: "Included free for early kit owners",
+        how_title: "How Talulu fits into your day",
+        how_sub: "Four simple steps — no complicated setup or rigid lesson schedules.",
+        step_1_title: "Unbox & connect (3 min)",
+        step_1_desc: "Unbox the plush toy and pair the smart chip to your parent app in 3 minutes.",
+        step_2_title: "Pick first words",
+        step_2_desc: "Choose your child’s starter words using our speech therapist-made plan.",
+        step_3_title: "Play & talk every day",
+        step_3_desc: "Your child plays and chats with their toy for 10–15 joyful minutes a day.",
+        step_4_title: "Celebrate weekly progress",
+        step_4_desc: "See new spoken words in the app and unlock fresh words and tips each week.",
+        how_cta: "Start today",
+        video_title: "See a real family’s day with Talulu",
+        video_sub: "75 seconds: morning play, parent app progress, and our lead speech therapist explaining why it works.",
+        video_cc_badge: "Subtitles on (watch with or without sound)",
+        video_caption_default: "“Instead of quizzing him, Talulu turns snack time into a playful back-and-forth.”",
+        video_questions: "Questions? Write to us on WhatsApp or Telegram",
+        proof_pill: "Evidence-based speech methodology",
+        proof_title: "Small daily practice beats one lesson a week.",
+        proof_card_1_title: "Focused daily play",
+        proof_card_1_desc: "Short, joyful micro-sessions match a 2–4 year old’s natural attention span.",
+        proof_card_2_title: "Consistent repetition",
+        proof_card_2_desc: "Daily exposure in familiar home routines helps passive words become spoken words.",
+        proof_card_3_title: "Positive reinforcement",
+        proof_card_3_desc: "Every vocal attempt is celebrated warmly — never corrected harshly or graded.",
+        comp_title: "Why parents choose Talulu",
+        comp_sub: "Compare everyday speech practice options for children aged 2–4.",
+        comp_cta: "Choose your kit",
+        reviews_title: "Recommended by specialists & built with families",
+        reviews_sub: "Co-created with pediatric speech-language pathologists in Almaty and Astana.",
+        reviews_cta: "Join these families",
+        safety_title: "Safe by design. Because it’s your child.",
+        safety_sub: "Built from the circuit board up to protect your family’s privacy and physical safety.",
+        safety_link: "Read our full privacy promise →",
+        price_title: "Simple, family-friendly pricing",
+        price_sub: "Start with the toy kit or unlock a full year of personalized speech plans.",
+        plan_1_name: "Starter kit",
+        plan_1_cta: "Get the kit",
+        plan_popular_badge: "Most popular",
+        plan_2_name: "Kit + 12 months",
+        plan_2_cta: "Get the best value",
+        plan_3_name: "Subscription only",
+        plan_3_cta: "Subscribe",
+        price_trust_line: "30-day money-back guarantee · Installments on Kaspi · Free delivery in Almaty and Astana",
+        lead_title: "Is my child a late talker? Free 2-minute checklist from speech therapists",
+        lead_cta: "Send me the checklist",
+        lead_nospam: "No spam. You can unsubscribe anytime.",
+        b2b_title: "Give your clients practice between sessions.",
+        b2b_cta: "Become a partner",
+        faq_title: "Frequently asked questions",
+        faq_cta: "Still have questions? Ask us on WhatsApp",
+        final_title: "Their first words are on the way. Let’s help them come.",
+        final_cta_1: "Leave a request — we’ll call you back",
+        final_cta_2: "Get my kit — $69",
+        final_bonus: "Free consultation with a speech therapist for the first 100 families",
+        footer_disclaimer: "Educational support, not medical treatment."
+      },
+      ru: {
+        nav_how: "Как это работает",
+        nav_results: "Результаты",
+        nav_pricing: "Тарифы",
+        nav_specialists: "Специалистам",
+        nav_faq: "Вопросы",
+        nav_cta: "Начать",
+        hero_badge: "Стартовое предложение: −20% для первых 100 семей",
+        hero_title: "Потому что им так много хочется сказать.",
+        hero_sub: "Умная игрушка и приложение для родителей, которые превращают обычную игру в речевую практику для детей 2–4 лет. Создано вместе с логопедами.",
+        hero_cta_primary: "Заказать набор — $69",
+        hero_cta_secondary: "Смотреть как это работает (1 мин)",
+        trust_1: "Создано с логопедами",
+        trust_2: "В игрушке нет камеры",
+        trust_3: "Данные защищены",
+        trust_4: "Гарантия возврата 30 дней",
+        hero_toy_bubble: "«Мишка проголодался! Скажешь <strong>яб-ло-ко</strong>?»",
+        hero_card_label: "Приложение Talulu",
+        hero_card_stat: "+5 новых слов за неделю",
+        hero_card_words: "«яблоко», «ещё», «дай», «мишка», «вода»",
+        problem_title: "Знакомая ситуация?",
+        problem_sub: "Каждый малыш развивается в своём темпе, но тревога и ожидание выматывают родителей.",
+        prob_1: "«Ребёнок всё понимает, но говорит всего несколько слов».",
+        prob_2: "«К хорошему логопеду очередь, а частные занятия стоят дорого».",
+        prob_3: "«Я не знаю, какие упражнения правильно делать дома».",
+        prob_4: "«Когда я прошу его повторить слово, всё заканчивается слезами».",
+        prob_cta: "Пройти бесплатный чек-лист речи за 2 минуты",
+        sol_pill: "Одна система — три части",
+        sol_title: "Ежедневная практика через игру, без давления.",
+        sol_1_title: "Игрушка с AI-чипом",
+        sol_1_desc: "Слушает, разговаривает и хвалит за каждую попытку; чип переставляется в любую игрушку Talulu — прогресс не теряется.",
+        sol_1_tag: "Съёмный чип для всех игрушек серии",
+        sol_2_title: "Приложение для родителей",
+        sol_2_desc: "Показывает новые слова, мягкую динамику за неделю и 3-минутные видеоупражнения от логопеда для дома.",
+        sol_2_tag: "Только для родителей — без экрана для малыша",
+        sol_3_badge: "Скоро в 2027",
+        sol_3_title: "Речевая игра",
+        sol_3_desc: "Тёплые семейные аватары и короткие бытовые сценки, которые мягко побуждают ребёнка повторять слова.",
+        sol_3_tag: "Бесплатно для первых владельцев набора",
+        how_title: "Как Talulu встраивается в ваш день",
+        how_sub: "Четыре простых шага — без сложной настройки и скучных уроков.",
+        step_1_title: "Распакуйте и подключите (3 мин)",
+        step_1_desc: "Достаньте мягкую игрушку и привяжите чип к приложению за 3 минуты.",
+        step_2_title: "Выберите первые слова",
+        step_2_desc: "Подберите стартовый словарь по программе, составленной логопедами.",
+        step_3_title: "Играйте и общайтесь каждый день",
+        step_3_desc: "Ребёнок играет и болтает с игрушкой по 10–15 минут в день с радостью.",
+        step_4_title: "Следите за прогрессом",
+        step_4_desc: "Видьте новые слова в приложении и получайте свежие задания каждую неделю.",
+        how_cta: "Начать сегодня",
+        video_title: "Один день семьи с Talulu",
+        video_sub: "75 секунд: утренняя игра, экран приложения и комментарий ведущего логопеда.",
+        video_cc_badge: "Субтитры включены (удобно смотреть без звука)",
+        video_caption_default: "«Вместо экзамена “скажи слово” Talulu превращает полдник в тёплую игру».",
+        video_questions: "Остались вопросы? Напишите нам в WhatsApp или Telegram",
+        proof_pill: "Научно обоснованный подход",
+        proof_title: "Маленькая практика каждый день сильнее одного урока в неделю.",
+        proof_card_1_title: "Короткие игры каждый день",
+        proof_card_1_desc: "Сессии по 10–15 минут идеально подходят для внимания ребёнка 2–4 лет.",
+        proof_card_2_title: "Регулярное повторение",
+        proof_card_2_desc: "Знакомые слова в бытовых ситуациях быстрее переходят в активную речь.",
+        proof_card_3_title: "Похвала за любую попытку",
+        proof_card_3_desc: "Игрушка радуется каждому звуку и слогу — без критики и оценок.",
+        comp_title: "Почему родители выбирают Talulu",
+        comp_sub: "Сравните способы развития речи для детей 2–4 лет.",
+        comp_cta: "Выбрать набор",
+        reviews_title: "Рекомендовано специалистами и создано с семьями",
+        reviews_sub: "Разработано совместно с детскими логопедами Алматы и Астаны.",
+        reviews_cta: "Присоединиться к семьям",
+        safety_title: "Безопасно по умолчанию. Ведь это ваш ребёнок.",
+        safety_sub: "Спроектировано так, чтобы защитить приватность и здоровье малыша.",
+        safety_link: "Прочитать наше обещание безопасности →",
+        price_title: "Понятные семейные тарифы",
+        price_sub: "Начните со стартового набора или откройте годовой план занятий с логопедом.",
+        plan_1_name: "Стартовый набор",
+        plan_1_cta: "Заказать набор",
+        plan_popular_badge: "Самый популярный",
+        plan_2_name: "Набор + 12 месяцев",
+        plan_2_cta: "Выбрать выгодный набор",
+        plan_3_name: "Только подписка",
+        plan_3_cta: "Оформить подписку",
+        price_trust_line: "Гарантия возврата 30 дней · Рассрочка Kaspi · Бесплатная доставка по Алматы и Астане",
+        lead_title: "Задержка речи или норма? Бесплатный чек-лист от логопедов за 2 минуты",
+        lead_cta: "Получить чек-лист",
+        lead_nospam: "Без спама. Отписаться можно в любой момент.",
+        b2b_title: "Дайте клиентам практику между занятиями.",
+        b2b_cta: "Стать партнёром",
+        faq_title: "Частые вопросы",
+        faq_cta: "Остались вопросы? Спросите нас в WhatsApp",
+        final_title: "Первые слова уже на пути. Поможем им зазвучать.",
+        final_cta_1: "Оставить заявку — мы перезвоним",
+        final_cta_2: "Заказать набор — $69",
+        final_bonus: "Бесплатная консультация логопеда для первых 100 семей",
+        footer_disclaimer: "Образовательная поддержка, не является медицинской услугой."
+      },
+      kz: {
+        nav_how: "Қалай жұмыс істейді",
+        nav_results: "Нәтижелер",
+        nav_pricing: "Бағалар",
+        nav_specialists: "Мамандарға",
+        nav_faq: "Сұрақтар",
+        nav_cta: "Бастау",
+        hero_badge: "Алғашқы 100 отбасыға −20% жеңілдік",
+        hero_title: "Өйткені олардың айтары өте көп.",
+        hero_sub: "2–4 жастағы балалардың күнделікті ойынын сөйлеу тәжірибесіне айналдыратын ақылды ойыншық пен ата-ана қосымшасы. Логопедтермен бірге жасалған.",
+        hero_cta_primary: "Жинақты алу — $69",
+        hero_cta_secondary: "Қалай жұмыс істейтінін көру (1 мин)",
+        trust_1: "Логопедтермен бірге жасалған",
+        trust_2: "Ойыншықта камера жоқ",
+        trust_3: "Деректер қорғалған",
+        trust_4: "30 күндік ақшаны қайтару кепілдігі",
+        hero_toy_bubble: "«Қонжықтың қарны ашты! <strong>Ал-ма</strong> деп айта аласың ба?»",
+        hero_card_label: "Talulu ата-ана қосымшасы",
+        hero_card_stat: "Осы аптада +5 жаңа сөз",
+        hero_card_words: "«алма», «тағы», «бер», «қонжық», «су»",
+        problem_title: "Бұл жағдай сізге таныс па?",
+        problem_sub: "Әр бала өз қарқынымен дамиды, бірақ күту мен уайым ата-ананы шаршатады.",
+        prob_1: "«Балам бәрін түсінеді, бірақ санаулы ғана сөз айтады».",
+        prob_2: "«Логопедке кезек көп, ал жеке сабақтар қымбатқа түседі».",
+        prob_3: "«Үйде қандай жаттығулар жасау керектігін білмеймін».",
+        prob_4: "«Сөйле деп қинасам, екеуміз де жылап тынамыз».",
+        prob_cta: "2 минуттық тегін сөйлеу тексерісінен өту",
+        sol_pill: "Бір жүйе — үш бөлік",
+        sol_title: "Қысымсыз, ойын арқылы күнделікті тәжірибе.",
+        sol_1_title: "AI-чипі бар ойыншық",
+        sol_1_desc: "Тыңдайды, сөйлеседі және әр талпынысты мақтайды; чип кез келген Talulu ойыншығына ауысады — нәтиже жоғалмайды.",
+        sol_1_tag: "Барлық ойыншықтарға ауысатын чип",
+        sol_2_title: "Ата-ана қосымшасы",
+        sol_2_desc: "Жаңа сөздерді, апталық ілгерілеуді және үйге арналған логопедтің 3 минуттық бейнежаттығуларын көрсетеді.",
+        sol_2_tag: "Тек ата-аналарға — балаға экрансыз",
+        sol_3_badge: "2027 жылы шығады",
+        sol_3_title: "Сөйлеу ойыны",
+        sol_3_desc: "Жылы отбасылық кейіпкерлер мен баланы таныс сөздерді қайталауға шақыратын қысқа көріністер.",
+        sol_3_tag: "Алғашқы жинақ иелеріне тегін",
+        how_title: "Talulu күніңізге қалай енеді",
+        how_sub: "Төрт қарапайым қадам — күрделі баптаусыз.",
+        step_1_title: "Қораптан шығарып қосыңыз (3 мин)",
+        step_1_desc: "Ойыншықты ашып, ақылды чипті 3 минутта қосымшаға жалғаңыз.",
+        step_2_title: "Алғашқы сөздерді таңдаңыз",
+        step_2_desc: "Логопедтер жасаған жоспар бойынша бастапқы сөздерді белгілеңіз.",
+        step_3_title: "Күн сайын ойнап, сөйлесіңіз",
+        step_3_desc: "Балаңыз күніне 10–15 минут ойыншықпен қуана ойнайды.",
+        step_4_title: "Апталық нәтижені көріңіз",
+        step_4_desc: "Қосымшадан жаңа сөздерді бақылап, апта сайын жаңа жаттығулар алыңыз.",
+        how_cta: "Бүгін бастау",
+        video_title: "Отбасының Talulu-мен бір күні",
+        video_sub: "75 секунд: таңғы ойын, қосымша экрандары және логопедтің түсіндірмесі.",
+        video_cc_badge: "Субтитрлер қосулы (дыбыссыз көруге ыңғайлы)",
+        video_caption_default: "«Баланы сынамай, Talulu тамақтану уақытын көңілді ойынға айналдырады».",
+        video_questions: "Сұрақтарыңыз бар ма? WhatsApp немесе Telegram-ға жазыңыз",
+        proof_pill: "Ғылыми негізделген әдістеме",
+        proof_title: "Күнделікті аз тәжірибе аптасына бір сабақтан тиімдірек.",
+        proof_card_1_title: "Күнделікті қысқа ойын",
+        proof_card_1_desc: "10–15 минуттық ойындар 2–4 жастағы баланың зейініне дәл сәйкес келеді.",
+        proof_card_2_title: "Тұрақты қайталау",
+        proof_card_2_desc: "Үйреншікті жағдайда қайталанған сөздер белсенді сөйлеуге тез енеді.",
+        proof_card_3_title: "Әр талпынысқа мақтау",
+        proof_card_3_desc: "Ойыншық әрбір дыбыс пен буынға қуанады — ешқандай сын жоқ.",
+        comp_title: "Ата-аналар неге Talulu-ды таңдайды",
+        comp_sub: "2–4 жастағы балаларға арналған сөйлеу тәжірибесін салыстырыңыз.",
+        comp_cta: "Жинақты таңдау",
+        reviews_title: "Мамандар ұсынған және отбасылармен бірге жасалған",
+        reviews_sub: "Алматы мен Астананың балалар логопедтерімен бірлесіп әзірленген.",
+        reviews_cta: "Осы отбасыларға қосылу",
+        safety_title: "Қауіпсіз етіп жасалған. Өйткені бұл — сіздің балаңыз.",
+        safety_sub: "Отбасыңыздың құпиялылығы мен бала қауіпсіздігін қорғауға арналған.",
+        safety_link: "Құпиялылық уәдемізді оқу →",
+        price_title: "Отбасыға тиімді бағалар",
+        price_sub: "Бастапқы жинақтан бастаңыз немесе бір жылдық толық жоспарды ашыңыз.",
+        plan_1_name: "Бастапқы жинақ",
+        plan_1_cta: "Жинақты алу",
+        plan_popular_badge: "Ең танымал",
+        plan_2_name: "Жинақ + 12 ай",
+        plan_2_cta: "Ең тиімдісін алу",
+        plan_3_name: "Тек жазылым",
+        plan_3_cta: "Жазылу",
+        price_trust_line: "30 күндік қайтару кепілдігі · Kaspi бөліп төлеу · Алматы мен Астанада тегін жеткізу",
+        lead_title: "Балам кеш сөйлеп жүр ме? Логопедтерден 2 минуттық тегін чек-лист",
+        lead_cta: "Чек-листті жіберу",
+        lead_nospam: "Спам жоқ. Кез келген уақытта бас тартуға болады.",
+        b2b_title: "Клиенттеріңізге сабақтар арасында тәжірибе беріңіз.",
+        b2b_cta: "Серіктес болу",
+        faq_title: "Жиі қойылатын сұрақтар",
+        faq_cta: "Сұрақтарыңыз қалды ма? WhatsApp-та сұраңыз",
+        final_title: "Алғашқы сөздер жолда. Олардың шығуына көмектесейік.",
+        final_cta_1: "Өтінім қалдыру — біз қоңырау шаламыз",
+        final_cta_2: "Жинақты алу — $69",
+        final_bonus: "Алғашқы 100 отбасыға логопедтің тегін кеңесі",
+        footer_disclaimer: "Білім беру қолдауы, медициналық емдеу емес."
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = translations[lang] || translations.en;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Update active button state in both Header and Footer switchers
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-lang-btn') === lang;
+        if (btn.closest('footer')) {
+          btn.className = isSelected
+            ? 'lang-btn px-2.5 py-1 rounded-lg bg-white text-navy'
+            : 'lang-btn px-2.5 py-1 rounded-lg text-white/75 hover:text-white';
+        } else {
+          btn.className = isSelected
+            ? 'lang-btn px-2 py-1 rounded-lg transition-colors bg-white text-navy shadow-xs'
+            : 'lang-btn px-2 py-1 rounded-lg transition-colors text-navy/70 hover:text-navy';
+        }
+      });
+
+      trackEvent('language_switched', { language: lang });
+    }
+
+    // 2. Analytics Pixel Tracking Simulation (Meta Pixel, TikTok Pixel, GA4)
+    function trackEvent(eventName, payload = {}) {
+      console.info(`[Talulu Analytics] Event: "${eventName}"`, {
+        timestamp: new Date().toISOString(),
+        language: currentLang,
+        pixels: ['MetaPixel', 'TikTokPixel', 'GA4'],
+        ...payload
+      });
+    }
+
+    // 3. Mobile Navigation Drawer
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    // 4. Interactive Demo Video Storyboard
+    const demoScenes = [
+      {
+        tag: "Scene 1 of 3 · Morning Play",
+        heading: "1. Gentle prompts during play",
+        subtitle: "[CC] Toy: “Mmm, yummy banana! Say ba-na-na!” — Child: “Nana!” — Toy: “Yes! Ba-na-na! High five!”"
+      },
+      {
+        tag: "Scene 2 of 3 · Parent App",
+        heading: "2. Parents see real progress",
+        subtitle: "[CC] Parent App logs “banana” as a newly attempted word and suggests a 2-minute kitchen game for dinner."
+      },
+      {
+        tag: "Scene 3 of 3 · Speech Therapist",
+        heading: "3. Built with pediatric speech therapists",
+        subtitle: "[CC] Therapist: “Repetition without pressure helps toddlers connect sound, meaning, and joy.”"
+      }
+    ];
+
+    function startInteractiveDemo() {
+      trackEvent('demo_video_play');
+      document.getElementById('video-poster').classList.add('hidden');
+      document.getElementById('video-interactive-stage').classList.remove('hidden');
+      setDemoScene(0);
+    }
+
+    function setDemoScene(idx) {
+      const s = demoScenes[idx];
+      document.getElementById('demo-scene-tag').textContent = s.tag;
+      document.getElementById('demo-scene-heading').textContent = s.heading;
+      document.getElementById('demo-scene-subtitle').textContent = s.subtitle;
+      document.querySelectorAll('.demo-dot').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'demo-dot px-3.5 py-1.5 rounded-xl bg-coral text-white text-xs font-bold cursor-pointer'
+          : 'demo-dot px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-xs font-bold cursor-pointer';
+      });
+    }
+
+    function resetInteractiveDemo() {
+      document.getElementById('video-interactive-stage').classList.add('hidden');
+      document.getElementById('video-poster').classList.remove('hidden');
+    }
+
+    // 5. FAQ Accordion
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      item.classList.toggle('open');
+    }
+
+    // 6. Modals Management
+    function closeAllModals() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      ['order-modal', 'speech-check-modal', 'partner-modal', 'privacy-modal', 'exit-modal'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function openModal(id) {
+      closeAllModals();
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function openOrderModal(planName, source) {
+      trackEvent('open_order_modal', { plan: planName, source });
+      document.getElementById('order-modal-plan').textContent = planName;
+      document.getElementById('order-form-view').classList.remove('hidden');
+      document.getElementById('order-success-view').classList.add('hidden');
+      openModal('order-modal');
+    }
+
+    function submitOrderModal(e) {
+      e.preventDefault();
+      trackEvent('complete_kit_reservation');
+      document.getElementById('order-form-view').classList.add('hidden');
+      document.getElementById('order-success-view').classList.remove('hidden');
+    }
+
+    function openSpeechCheckModal(source) {
+      trackEvent('open_speech_check', { source });
+      document.getElementById('sc-result').classList.add('hidden');
+      openModal('speech-check-modal');
+    }
+
+    function evaluateSpeechCheck(e) {
+      e.preventDefault();
+      const words = document.getElementById('sc-words').value;
+      const resultText = document.getElementById('sc-result-text');
+      if (words === 'few') {
+        resultText.textContent = "Because your child understands everyday requests well, gentle daily play prompts and sound-imitation games can help unlock their first 20–50 spoken words without frustration.";
+      } else if (words === 'growing') {
+        resultText.textContent = "Your child is in the exciting word-explosion window! Daily pairing of nouns and action words through play helps bridge single words into 2-word phrases.";
+      } else {
+        resultText.textContent = "Wonderful foundation! Interactive storytelling and guided dialogue with Talulu can expand sentence clarity and bilingual RU/KZ vocabulary.";
+      }
+      document.getElementById('sc-result').classList.remove('hidden');
+      trackEvent('complete_speech_check', { words });
+    }
+
+    function openPartnerModal() {
+      trackEvent('open_partner_modal');
+      document.getElementById('partner-form-view').classList.remove('hidden');
+      document.getElementById('partner-success-view').classList.add('hidden');
+      openModal('partner-modal');
+    }
+
+    function submitPartnerForm(e) {
+      e.preventDefault();
+      trackEvent('submit_partner_lead');
+      document.getElementById('partner-form-view').classList.add('hidden');
+      document.getElementById('partner-success-view').classList.remove('hidden');
+    }
+
+    function openPrivacyModal() {
+      trackEvent('open_privacy_modal');
+      openModal('privacy-modal');
+    }
+
+    // 7. Lead Magnet & Final CTA Submissions + Checklist Download
+    function handleLeadSubmit(e, source) {
+      e.preventDefault();
+      trackEvent('submit_checklist_lead', { source });
+      if (source === 'exit_popup') {
+        closeAllModals();
+        showToast("Checklist sent! Downloading your copy now...");
+        downloadChecklistText();
+        return;
+      }
+      document.getElementById('checklist-form-container').classList.add('hidden');
+      document.getElementById('checklist-thankyou').classList.remove('hidden');
+    }
+
+    function resetLeadForm() {
+      document.getElementById('checklist-thankyou').classList.add('hidden');
+      document.getElementById('checklist-form-container').classList.remove('hidden');
+    }
+
+    function downloadChecklistText() {
+      const content = [
+        "TALULU — 2-MINUTE SPEECH MILESTONE CHECKLIST (AGES 2–4)",
+        "Created with pediatric speech-language pathologists",
+        "--------------------------------------------------------",
+        "24 Months: Uses 20–50+ words, points to pictures, follows simple 1-step requests.",
+        "30 Months: Combines 2 words ('more milk', 'mama go'), names familiar objects.",
+        "36 Months: Uses 3-word phrases, asks 'what/where', understood by family most of the time.",
+        "48 Months: Tells short 2-sentence stories, uses action verbs and colors.",
+        "",
+        "3 GOLDEN RULES AT HOME:",
+        "1. Pause for 5 full seconds after asking a question so your child has time to respond.",
+        "2. Celebrate every attempt — repeat back the full word warmly without saying 'No, say it right'.",
+        "3. Practice 10 minutes a day during joyful play, never when tired or hungry."
+      ].join("\n");
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Talulu-Speech-Checklist-2-4-Years.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function handleFinalRequestSubmit(e) {
+      e.preventDefault();
+      trackEvent('submit_final_callback_request');
+      document.getElementById('final-form-wrapper').classList.add('hidden');
+      document.getElementById('final-thankyou').classList.remove('hidden');
+    }
+
+    function toggleFloatingMessenger() {
+      document.getElementById('messenger-menu').classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // 8. Scroll Reveal, Mobile Sticky Bottom Bar & Desktop Exit-Intent
+    window.addEventListener('DOMContentLoaded', () => {
+      // Gentle IntersectionObserver for scroll reveal animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Sticky mobile bar after scrolling past Hero
+      const hero = document.getElementById('hero-section');
+      const stickyBar = document.getElementById('mobile-sticky-bar');
+      window.addEventListener('scroll', () => {
+        if (!hero || !stickyBar) return;
+        const heroBottom = hero.getBoundingClientRect().bottom;
+        if (heroBottom < 0) {
+          stickyBar.classList.remove('translate-y-full');
+        } else {
+          stickyBar.classList.add('translate-y-full');
+        }
+      }, { passive: true });
+
+      // Desktop Exit-Intent Pop-up (Once per session, desktop >= 1024px)
+      let exitShown = sessionStorage.getItem('talulu_exit_shown') === '1';
+      document.addEventListener('mouseout', (e) => {
+        if (exitShown) return;
+        if (window.innerWidth >= 1024 && e.clientY <= 4 && !e.relatedTarget) {
+          exitShown = true;
+          sessionStorage.setItem('talulu_exit_shown', '1');
+          trackEvent('exit_intent_triggered');
+          openModal('exit-modal');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
