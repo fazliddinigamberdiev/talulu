@@ -1,17 +1,4 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Talulu — Little voices, big futures | Smart Speech Toy & App</title>
-  <meta name="description" content="A smart toy and parent app that turn everyday play into speech practice for children aged 2–4. Designed with speech therapists." />
-
-  <!-- Favicon: Official talulu-mark.png with inline SVG tangerine speech-sprout fallback -->
-  <link rel="icon" type="image/png" href="Logos/talulu-mark.png" />
-  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23FF6B35'/%3E%3Ccircle cx='18' cy='19' r='9' fill='%23FFFBF5'/%3E%3Cpath d='M18 11c0-3 2.5-5 5-4.5-.2 2.6-2 4.3-5 4.5z' fill='%233CC47C'/%3E%3C/svg%3E" />
-
-  <!-- Google Fonts with full Latin, Cyrillic, and Kazakh script support -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+onts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
 
@@ -25,18 +12,30 @@
             warmwhite: '#FFFBF5',
             navy: {
               DEFAULT: '#1E2A4A',
-              muted: '#465373',
-              light: '#647292',
+              muted: '#4A5572',
+              light: '#6D7894',
             },
-            torange: {
+            torange: {<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talulu — Little voices, big futures | Smart Speech Toy & App</title>
+  <meta name="description" content="A smart toy and parent app that turn everyday play into speech practice for children aged 2–4. Designed with speech therapists." />
+
+  <!-- Favicon matching the exact Talulu coral speech-bubble sprout icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M12 6H36C41.5228 6 46 10.4772 46 16V28C46 33.5228 41.5228 38 36 38H20L10.5 44.5C9.2 45.4 7.5 44.4 7.6 42.8L8.4 37.3C4.6 35.6 2 32.1 2 28V16C2 10.4772 6.47715 6 12 6Z' fill='%23FF6B35'/%3E%3Cpath d='M24 31V20' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M24 22C20 22 15.5 19.5 15.5 14.5C20.5 14.5 24 18 24 22Z' fill='%233CC47C' stroke='%23FFFFFF' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M24 20.5C24 15.5 28.5 12.5 34 12.5C34 18 29.5 20.5 24 20.5Z' fill='%23FFC93C' stroke='%23FFFFFF' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts with full Latin, Cyrillic, and Kazakh script support -->
+  <link rel="preconnect" href="https://f
               DEFAULT: '#FF6B35',
-              hover: '#F25A24',
-              soft: '#FFE5D9',
+              hover: '#F25B24',
+              soft: '#FFE8DC',
             },
             skyblue: {
               DEFAULT: '#2FA8F5',
               dark: '#1488D4',
-              soft: '#DDF1FE',
+              soft: '#E4F4FE',
             },
             grass: {
               DEFAULT: '#3CC47C',
@@ -45,11 +44,11 @@
             },
             sunny: {
               DEFAULT: '#FFC93C',
-              soft: '#FFF3CC',
+              soft: '#FFF4D2',
             },
             berry: {
               DEFAULT: '#FF5C9A',
-              soft: '#FFE3EE',
+              soft: '#FFE4EE',
             }
           },
           fontFamily: {
@@ -57,9 +56,9 @@
             sans: ['Inter', 'sans-serif'],
           },
           boxShadow: {
-            'warm': '0 10px 30px -5px rgba(30, 42, 74, 0.06), 0 4px 12px -2px rgba(255, 107, 53, 0.05)',
-            'warm-lg': '0 20px 45px -10px rgba(30, 42, 74, 0.11), 0 8px 20px -6px rgba(255, 107, 53, 0.08)',
-            'torange': '0 10px 24px -4px rgba(255, 107, 53, 0.35)',
+            'warm': '0 10px 30px -5px rgba(30, 42, 74, 0.06), 0 4px 12px -2px rgba(255, 107, 53, 0.04)',
+            'warm-lg': '0 22px 48px -10px rgba(30, 42, 74, 0.11), 0 8px 20px -6px rgba(255, 107, 53, 0.07)',
+            'torange': '0 10px 24px -4px rgba(255, 107, 53, 0.34)',
           }
         }
       }
@@ -84,7 +83,7 @@
     /* Gentle scroll-reveal animations */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(18px);
       transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
@@ -98,6 +97,15 @@
     }
     .animate-float {
       animation: floatSoft 4.2s ease-in-out infinite;
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-11deg); }
+    }
+    .lulu-wave-arm {
+      transform-origin: 158px 115px;
+      animation: waveArm 2.2s ease-in-out infinite;
     }
 
     /* Tactile minimum button sizing */
@@ -129,22 +137,24 @@
 <body class="bg-warmwhite text-navy selection:bg-sunny-soft selection:text-navy">
 
   <!-- ===================================================================== -->
-  <!-- BLOCK 1: STICKY HEADER                                                -->
+  <!-- BLOCK 1: STICKY HEADER (Exact Talulu Lockup from Reference Images)    -->
   <!-- ===================================================================== -->
   <header id="site-header" class="sticky top-0 z-40 bg-warmwhite/95 backdrop-blur-md border-b border-navy/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
-      <!-- Brand Logo: Logos/talulu-lockup.svg with faithful colorful speech-sprout SVG fallback -->
-      <a href="#" class="flex items-center group focus:outline-none shrink-0" aria-label="Talulu Home">
-        <img src="Logos/talulu-lockup.svg" alt="Talulu" class="h-10 sm:h-11 w-auto"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <span style="display:none" class="items-center gap-2.5">
-          <svg class="w-10 h-10 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22 37C31.3888 37 39 29.8366 39 21C39 12.1634 31.3888 5 22 5C12.6112 5 5 12.1634 5 21C5 24.55 6.23 27.83 8.31 30.48L6.4 37.2L13.75 34.97C16.23 36.27 19.03 37 22 37Z" fill="#FF6B35"/>
-            <path d="M22 29V18M22 20.5C22 17.5 25.2 15.2 28.8 15.6C28.5 19.1 25.7 21 22 20.5ZM22 22.5C22 19.8 19 17.8 15.7 18.2C16 21.3 18.6 23 22 22.5Z" stroke="#FFFBF5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="font-display font-black text-2xl sm:text-[27px] tracking-tight leading-none">
-            <span class="text-navy">ta</span><span class="text-torange">lu</span><span class="text-skyblue">lu</span>
-          </span>
+      <!-- Exact Talulu Logo Lockup: Coral rounded speech bubble with green/yellow white-outlined sprout + t-a-l-u-l-u -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none shrink-0" aria-label="Talulu Home">
+        <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 56 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Rounded-square coral-orange speech bubble with bottom-left tail -->
+          <path d="M16 5H40C47.732 5 54 11.268 54 19V30C54 37.732 47.732 44 40 44H24.5L13.2 51.3C11.6 52.3 9.5 51.1 9.7 49.2L10.7 42.6C5.6 40.5 2 35.7 2 30V19C2 11.268 8.26801 5 16 5Z" fill="#FF6B35"/>
+          <!-- White sprout stem -->
+          <path d="M28 36.5V23.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+          <!-- Left green leaf with white outline -->
+          <path d="M28 26C22.5 26 17.5 22.8 17.5 17C23.5 17 28 21 28 26Z" fill="#3CC47C" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Right golden-yellow leaf with white outline -->
+          <path d="M28 24C28 18 33 14 39.5 14C39.5 20.5 34.5 24 28 24Z" fill="#FFC93C" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="font-display font-black text-[26px] sm:text-[30px] tracking-tight leading-none select-none">
+          <span style="color:#FF6B35">t</span><span style="color:#2FA8F5">a</span><span style="color:#3CC47C">l</span><span style="color:#FF5C9A">u</span><span style="color:#FF6B35">l</span><span style="color:#2FA8F5">u</span>
         </span>
       </a>
 
@@ -161,14 +171,14 @@
       <!-- Right Controls: Language Switcher + CTA + Mobile Burger -->
       <div class="flex items-center gap-2 sm:gap-3">
         <!-- Trilingual Switcher (RU / KZ / EN) -->
-        <div class="inline-flex items-center bg-torange-soft/70 p-1 rounded-xl border border-navy/10 text-xs sm:text-sm font-bold" role="group" aria-label="Language switcher">
+        <div class="inline-flex items-center bg-torange-soft/80 p-1 rounded-xl border border-navy/10 text-xs sm:text-sm font-bold" role="group" aria-label="Language switcher">
           <button type="button" onclick="setLanguage('ru')" data-lang-btn="ru" class="lang-btn px-2 py-1 rounded-lg transition-colors text-navy/70 hover:text-navy cursor-pointer">RU</button>
           <button type="button" onclick="setLanguage('kz')" data-lang-btn="kz" class="lang-btn px-2 py-1 rounded-lg transition-colors text-navy/70 hover:text-navy cursor-pointer">KZ</button>
           <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-lg transition-colors bg-white text-navy shadow-xs cursor-pointer">EN</button>
         </div>
 
         <!-- Always-visible Talulu Orange Button with Navy Text (#1E2A4A) -->
-        <button type="button" onclick="openOrderModal('Starter Kit — $69', 'header_get_started')"
+        <button type="button" onclick="openOrderModal('Starter Kit — $69 ($55 Launch Offer)', 'header_get_started')"
           class="bg-torange hover:bg-torange-hover text-navy font-display font-extrabold text-sm sm:text-base px-4 sm:px-5 h-11 sm:h-12 rounded-2xl shadow-torange transition-all cursor-pointer whitespace-nowrap"
           data-i18n="nav_cta">
           Get started
@@ -200,7 +210,7 @@
 
   <main>
     <!-- ===================================================================== -->
-    <!-- BLOCK 2: HERO                                                         -->
+    <!-- BLOCK 2: HERO (With Exact Kawaii Tangerine Lulu Mascot)               -->
     <!-- ===================================================================== -->
     <section id="hero-section" class="pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 px-4 sm:px-6 overflow-hidden">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -274,14 +284,14 @@
           </div>
         </div>
 
-        <!-- Right Visual Column: Home Moment + Mascot Lulu + Floating Grass-Green App Card -->
+        <!-- Right Visual Column: Home Moment + Exact Kawaii Lulu Mascot + Floating Grass-Green App Card -->
         <div class="lg:col-span-6 relative">
           <div class="relative rounded-[24px] overflow-hidden bg-torange-soft shadow-warm-lg border-4 border-white aspect-[4/3] sm:aspect-[5/4]">
             <img
               src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1000&q=80"
               alt="Parent and toddler playing together at home with a soft plush toy in warm natural light"
               class="w-full h-full object-cover object-center"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x720/FFE5D9/1E2A4A?text=Warm+Home+Play+with+Lulu';"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x720/FFE8DC/1E2A4A?text=Warm+Home+Play+with+Lulu';"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent"></div>
 
@@ -294,25 +304,80 @@
             </div>
           </div>
 
-          <!-- Mascot Lulu (lulu-smile-open.png) overlapping top-right of Hero visual -->
-          <div class="absolute -top-5 -right-2 sm:-top-7 sm:-right-5 w-20 h-20 sm:w-28 sm:h-28 drop-shadow-md pointer-events-none select-none">
-            <img src="Mascot_Lulu/PNG/lulu-smile-open.png" alt="Lulu the tangerine mascot smiling" class="w-full h-full object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <!-- Fallback Tangerine Lulu Mascot SVG -->
-            <svg style="display:none" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="66" r="42" fill="#FF6B35" stroke="#1E2A4A" stroke-width="4"/>
-              <path d="M60 25C60 14 73 8 83 11C81 21 71 26 60 25Z" fill="#3CC47C" stroke="#1E2A4A" stroke-width="3.5" stroke-linejoin="round"/>
-              <path d="M60 26V17" stroke="#1E2A4A" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="46" cy="60" r="5" fill="#1E2A4A"/>
-              <circle cx="74" cy="60" r="5" fill="#1E2A4A"/>
-              <circle cx="38" cy="70" r="5.5" fill="#FF5C9A" opacity="0.55"/>
-              <circle cx="82" cy="70" r="5.5" fill="#FF5C9A" opacity="0.55"/>
-              <path d="M48 73C51 83 69 83 72 73Z" fill="#FF5C9A" stroke="#1E2A4A" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- EXACT KAWAII TANGERINE LULU (smile-open + raised cheering arms + blue rain boots) -->
+          <div class="absolute -top-6 -right-2 sm:-top-8 sm:-right-5 w-28 h-28 sm:w-36 sm:h-36 drop-shadow-md pointer-events-none select-none">
+            <svg viewBox="0 0 220 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="luluGradHero" cx="38%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#FFC640"/>
+                  <stop offset="55%" stop-color="#FF8C24"/>
+                  <stop offset="100%" stop-color="#FF6514"/>
+                </radialGradient>
+                <radialGradient id="cheekGradHero" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FF6F96" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#FF6F96" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Soft ground shadow -->
+              <ellipse cx="110" cy="202" rx="34" ry="6" fill="#1E2A4A" opacity="0.08"/>
+              <!-- Left raised stick arm + ball hand -->
+              <path d="M52 114C37 104 34 89 35 77" stroke="#3D1E10" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="35" cy="75" r="6.5" fill="#3D1E10"/>
+              <!-- Right raised stick arm + ball hand -->
+              <path d="M168 114C183 104 186 89 185 77" stroke="#3D1E10" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="185" cy="75" r="6.5" fill="#3D1E10"/>
+              <!-- Legs -->
+              <path d="M96 172L93 186" stroke="#3D1E10" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M124 172L127 186" stroke="#3D1E10" stroke-width="5.5" stroke-linecap="round"/>
+              <!-- Left Sky-Blue Rain Boot -->
+              <path d="M84 182H101V194C101 198.5 97 201 91 201H81C77.5 201 75 198.8 75 196C75 193.2 77.5 191.5 82 191.5H84V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+              <line x1="84" y1="186.5" x2="101" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+              <!-- Right Sky-Blue Rain Boot -->
+              <path d="M119 182H136V191.5H138C142.5 191.5 145 193.2 145 196C145 198.8 142.5 201 139 201H129C123 201 119 198.5 119 194V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+              <line x1="119" y1="186.5" x2="136" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+              <!-- Round Tangerine Body -->
+              <circle cx="110" cy="116" r="62" fill="url(#luluGradHero)" stroke="#3D1E10" stroke-width="6"/>
+              <!-- Subtle citrus pores -->
+              <circle cx="148" cy="91" r="2.8" fill="#E5580C" opacity="0.65"/>
+              <circle cx="158" cy="112" r="2.5" fill="#E5580C" opacity="0.65"/>
+              <circle cx="163" cy="133" r="2.2" fill="#E5580C" opacity="0.55"/>
+              <circle cx="140" cy="153" r="2.8" fill="#E5580C" opacity="0.65"/>
+              <circle cx="101" cy="158" r="2.5" fill="#E5580C" opacity="0.65"/>
+              <circle cx="78" cy="147" r="2.8" fill="#E5580C" opacity="0.65"/>
+              <!-- Glossy forehead oval highlight + 3 small dots -->
+              <ellipse cx="75" cy="86" rx="11" ry="6.5" transform="rotate(-32 75 86)" fill="#FFFFFF" opacity="0.88"/>
+              <circle cx="88" cy="76" r="3.6" fill="#FFFFFF" opacity="0.88"/>
+              <circle cx="96" cy="72" r="2.6" fill="#FFFFFF" opacity="0.88"/>
+              <circle cx="92" cy="82" r="2.3" fill="#FFFFFF" opacity="0.88"/>
+              <!-- Top Left Golden-Yellow Leaf -->
+              <path d="M107 49C96 41 83 41 77 46C83 54 96 55 107 49Z" fill="#FFC93C" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Top Right Vibrant Green Leaf + Highlight Vein -->
+              <path d="M112 51C114 37 130 29 148 33C144 48 128 55 112 51Z" fill="#4CC950" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M117 48C125 42 134 39 143 38" stroke="#8CE88E" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="123" cy="40" r="1.8" fill="#FFFFFF"/>
+              <!-- Curved Green Stem -->
+              <path d="M110 58C110 49 107 42 102 37" stroke="#3D1E10" stroke-width="11" stroke-linecap="round"/>
+              <path d="M110 58C110 49 107 42 102 37" stroke="#52C445" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Rosy Pink Cheeks + 3 diagonal blush lines -->
+              <ellipse cx="74" cy="131" rx="15" ry="10" fill="url(#cheekGradHero)"/>
+              <path d="M68 133L71 128M73 133L76 128M78 133L81 128" stroke="#FF5C9A" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="146" cy="131" rx="15" ry="10" fill="url(#cheekGradHero)"/>
+              <path d="M140 133L143 128M145 133L148 128M150 133L153 128" stroke="#FF5C9A" stroke-width="2" stroke-linecap="round"/>
+              <!-- Big Glossy Kawaii Eyes -->
+              <circle cx="86" cy="117" r="9.5" fill="#231109"/>
+              <circle cx="89" cy="113" r="3.6" fill="#FFFFFF"/>
+              <circle cx="83" cy="120" r="1.6" fill="#FFFFFF"/>
+              <circle cx="134" cy="117" r="9.5" fill="#231109"/>
+              <circle cx="137" cy="113" r="3.6" fill="#FFFFFF"/>
+              <circle cx="131" cy="120" r="1.6" fill="#FFFFFF"/>
+              <!-- Happy Open D-Smile with Pink Tongue -->
+              <path d="M99 128C105 130.5 115 130.5 121 128C121 136 116 140 110 140C104 140 99 136 99 128Z" fill="#3D1E10"/>
+              <ellipse cx="110" cy="137" rx="4.5" ry="2.5" fill="#FF7B9C"/>
             </svg>
           </div>
 
           <!-- Floating Parent App Progress Card (Grass Green #3CC47C accents) -->
-          <div class="animate-float relative sm:absolute -bottom-5 sm:-bottom-6 right-0 sm:-right-3 mt-4 sm:mt-0 mx-2 sm:mx-0 bg-white rounded-[20px] p-4 sm:p-5 shadow-warm-lg border-2 border-grass/30 max-w-xs">
+          <div class="animate-float relative sm:absolute -bottom-5 sm:-bottom-6 right-0 sm:-right-3 mt-4 sm:mt-0 mx-2 sm:mx-0 bg-white rounded-[22px] p-4 sm:p-5 shadow-warm-lg border-2 border-grass/30 max-w-xs">
             <div class="flex items-center gap-3.5">
               <div class="w-12 h-12 rounded-2xl bg-grass-soft text-grass-dark flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -331,9 +396,9 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- BLOCK 3: PROBLEM (Soft Peach #FFE5D9 / Talulu Orange #FF6B35)         -->
+    <!-- BLOCK 3: PROBLEM (Soft Peach #FFE8DC / Talulu Orange #FF6B35)         -->
     <!-- ===================================================================== -->
-    <section class="py-16 sm:py-20 px-4 sm:px-6 bg-torange-soft/55 border-y border-navy/10">
+    <section class="py-16 sm:py-20 px-4 sm:px-6 bg-torange-soft/65 border-y border-navy/10">
       <div class="max-w-5xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="problem_title">
@@ -345,7 +410,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-          <div class="reveal bg-white rounded-[22px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
+          <div class="reveal bg-white rounded-[24px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-torange-soft text-torange flex items-center justify-center shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
             </div>
@@ -354,7 +419,7 @@
             </p>
           </div>
 
-          <div class="reveal bg-white rounded-[22px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
+          <div class="reveal bg-white rounded-[24px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-torange-soft text-torange flex items-center justify-center shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
@@ -363,7 +428,7 @@
             </p>
           </div>
 
-          <div class="reveal bg-white rounded-[22px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
+          <div class="reveal bg-white rounded-[24px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-torange-soft text-torange flex items-center justify-center shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
             </div>
@@ -372,7 +437,7 @@
             </p>
           </div>
 
-          <div class="reveal bg-white rounded-[22px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
+          <div class="reveal bg-white rounded-[24px] p-6 sm:p-7 border border-navy/5 shadow-warm flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-berry-soft text-berry flex items-center justify-center shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
             </div>
@@ -407,7 +472,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-          <!-- Part 1: The Toy with an AI Chip + small lulu-smile-open.png -->
+          <!-- Part 1: The Toy with an AI Chip + Exact Kawaii Lulu (smile-open) -->
           <div class="reveal bg-white rounded-[24px] p-7 border border-navy/10 shadow-warm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
@@ -416,16 +481,34 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                   </svg>
                 </div>
-                <!-- Small Lulu Mascot -->
-                <div class="w-14 h-14 shrink-0">
-                  <img src="Mascot_Lulu/PNG/lulu-smile-open.png" alt="Lulu mascot" class="w-full h-full object-contain"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none" viewBox="0 0 80 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="40" cy="44" r="28" fill="#FF6B35" stroke="#1E2A4A" stroke-width="3"/>
-                    <path d="M40 16C40 9 49 5 56 7C54 14 48 17 40 16Z" fill="#3CC47C" stroke="#1E2A4A" stroke-width="2.5"/>
-                    <circle cx="31" cy="40" r="3.5" fill="#1E2A4A"/>
-                    <circle cx="49" cy="40" r="3.5" fill="#1E2A4A"/>
-                    <path d="M32 49C34 55 46 55 48 49Z" fill="#FF5C9A" stroke="#1E2A4A" stroke-width="2.5"/>
+                <!-- Small Exact Lulu Mascot -->
+                <div class="w-16 h-16 shrink-0">
+                  <svg viewBox="0 0 220 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M52 114C37 104 34 89 35 77" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="35" cy="75" r="7" fill="#3D1E10"/>
+                    <path d="M168 114C183 104 186 89 185 77" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="185" cy="75" r="7" fill="#3D1E10"/>
+                    <path d="M96 172L93 186" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M124 172L127 186" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M84 182H101V194C101 198.5 97 201 91 201H81C77.5 201 75 198.8 75 196C75 193.2 77.5 191.5 82 191.5H84V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                    <line x1="84" y1="186.5" x2="101" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                    <path d="M119 182H136V191.5H138C142.5 191.5 145 193.2 145 196C145 198.8 142.5 201 139 201H129C123 201 119 198.5 119 194V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                    <line x1="119" y1="186.5" x2="136" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                    <circle cx="110" cy="116" r="62" fill="url(#luluGradHero)" stroke="#3D1E10" stroke-width="6.5"/>
+                    <ellipse cx="75" cy="86" rx="11" ry="6.5" transform="rotate(-32 75 86)" fill="#FFFFFF" opacity="0.88"/>
+                    <circle cx="88" cy="76" r="3.6" fill="#FFFFFF" opacity="0.88"/>
+                    <path d="M107 49C96 41 83 41 77 46C83 54 96 55 107 49Z" fill="#FFC93C" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M112 51C114 37 130 29 148 33C144 48 128 55 112 51Z" fill="#4CC950" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M110 58C110 49 107 42 102 37" stroke="#3D1E10" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M110 58C110 49 107 42 102 37" stroke="#52C445" stroke-width="4.5" stroke-linecap="round"/>
+                    <ellipse cx="74" cy="131" rx="14" ry="9" fill="#FF7B9C" opacity="0.5"/>
+                    <ellipse cx="146" cy="131" rx="14" ry="9" fill="#FF7B9C" opacity="0.5"/>
+                    <circle cx="86" cy="117" r="9.5" fill="#231109"/>
+                    <circle cx="89" cy="113" r="3.6" fill="#FFFFFF"/>
+                    <circle cx="134" cy="117" r="9.5" fill="#231109"/>
+                    <circle cx="137" cy="113" r="3.6" fill="#FFFFFF"/>
+                    <path d="M99 128C105 130.5 115 130.5 121 128C121 136 116 140 110 140C104 140 99 136 99 128Z" fill="#3D1E10"/>
+                    <ellipse cx="110" cy="137" rx="4.5" ry="2.5" fill="#FF7B9C"/>
                   </svg>
                 </div>
               </div>
@@ -563,7 +646,7 @@
         </div>
 
         <div class="mt-12 text-center reveal">
-          <button type="button" onclick="openOrderModal('Starter Kit — $69', 'how_start_today')"
+          <button type="button" onclick="openOrderModal('Starter Kit — $69 ($55 Launch Offer)', 'how_start_today')"
             class="btn-tactile w-full sm:w-auto bg-torange hover:bg-torange-hover text-navy font-display font-black text-lg px-9 py-3.5 rounded-2xl shadow-torange cursor-pointer"
             data-i18n="how_cta">
             Start today
@@ -573,7 +656,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- NEW SECTION: INSIDE THE PARENT APP (Sky Blue #DDF1FE / #2FA8F5)       -->
+    <!-- NEW SECTION: INSIDE THE PARENT APP (With Live Phone UI Mockup)        -->
     <!-- ===================================================================== -->
     <section id="inside-app" class="py-16 sm:py-22 px-4 sm:px-6 bg-skyblue-soft/65 border-b border-navy/10">
       <div class="max-w-6xl mx-auto">
@@ -586,77 +669,205 @@
           </h2>
         </div>
 
-        <!-- Six Cards with Icons -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Card 1: Personal AI plan -->
-          <div class="reveal bg-white rounded-[22px] p-6 border border-skyblue/25 shadow-warm">
-            <div class="w-12 h-12 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left 6 Feature Cards (2x3 grid on desktop) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Card 1: Personal AI plan -->
+            <div class="reveal bg-white rounded-[22px] p-5 border border-skyblue/25 shadow-warm">
+              <div class="w-11 h-11 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-navy mb-1.5" data-i18n="app_1_t">Personal AI plan</h3>
+              <p class="text-sm text-navy-muted leading-relaxed" data-i18n="app_1_d">
+                A weekly plan built from our therapist videos for your child’s level. Suggestions, not a diagnosis.
+              </p>
             </div>
-            <h3 class="font-display font-extrabold text-lg text-navy mb-2" data-i18n="app_1_t">Personal AI plan</h3>
-            <p class="text-sm sm:text-[15px] text-navy-muted leading-relaxed" data-i18n="app_1_d">
-              A weekly plan built from our therapist videos for your child’s level. Suggestions, not a diagnosis.
-            </p>
+
+            <!-- Card 2: Video lessons library -->
+            <div class="reveal bg-white rounded-[22px] p-5 border border-skyblue/25 shadow-warm">
+              <div class="w-11 h-11 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-navy mb-1.5" data-i18n="app_2_t">Video lessons library</h3>
+              <p class="text-sm text-navy-muted leading-relaxed" data-i18n="app_2_d">
+                Search short home exercises by topic: animal sounds, first words, articulation games.
+              </p>
+            </div>
+
+            <!-- Card 3: Ask a specialist -->
+            <div class="reveal bg-white rounded-[22px] p-5 border border-skyblue/25 shadow-warm">
+              <div class="w-11 h-11 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-navy mb-1.5" data-i18n="app_3_t">Ask a specialist</h3>
+              <p class="text-sm text-navy-muted leading-relaxed" data-i18n="app_3_d">
+                Send a private question to the therapist who made the video.
+              </p>
+            </div>
+
+            <!-- Card 4: Find a speech therapist -->
+            <div class="reveal bg-white rounded-[22px] p-5 border border-skyblue/25 shadow-warm">
+              <div class="w-11 h-11 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-navy mb-1.5" data-i18n="app_4_t">Find a speech therapist</h3>
+              <p class="text-sm text-navy-muted leading-relaxed" data-i18n="app_4_d">
+                Verified specialists in your city, with reviews and appointment requests.
+              </p>
+            </div>
+
+            <!-- Card 5: Toy routines -->
+            <div class="reveal bg-white rounded-[22px] p-5 border border-skyblue/25 shadow-warm">
+              <div class="w-11 h-11 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-navy mb-1.5" data-i18n="app_5_t">Toy routines</h3>
+              <p class="text-sm text-navy-muted leading-relaxed" data-i18n="app_5_d">
+                Lulu reminds your child when it’s time to brush teeth, wash hands or go to bed.
+              </p>
+            </div>
+
+            <!-- Card 6: Weekly progress report -->
+            <div class="reveal bg-white rounded-[22px] p-5 border border-skyblue/25 shadow-warm">
+              <div class="w-11 h-11 rounded-2xl bg-grass-soft text-grass-dark flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-navy mb-1.5" data-i18n="app_6_t">Weekly progress report</h3>
+              <p class="text-sm text-navy-muted leading-relaxed" data-i18n="app_6_d">
+                See new words and progress, download a PDF and share it with your therapist.
+              </p>
+            </div>
           </div>
 
-          <!-- Card 2: Video lessons library -->
-          <div class="reveal bg-white rounded-[22px] p-6 border border-skyblue/25 shadow-warm">
-            <div class="w-12 h-12 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-            </div>
-            <h3 class="font-display font-extrabold text-lg text-navy mb-2" data-i18n="app_2_t">Video lessons library</h3>
-            <p class="text-sm sm:text-[15px] text-navy-muted leading-relaxed" data-i18n="app_2_d">
-              Search short home exercises by topic: animal sounds, first words, articulation games.
-            </p>
-          </div>
+          <!-- Right Column: Interactive Mobile App Preview Screen (Exact match to photo_2026-11-28_20-22-31.jpg) -->
+          <div class="lg:col-span-5 flex justify-center reveal">
+            <div class="w-full max-w-[350px] bg-warmwhite rounded-[34px] border-[6px] border-navy shadow-warm-lg overflow-hidden">
+              <!-- App Top Bar -->
+              <div class="px-5 pt-4 pb-3 flex items-center justify-between bg-warmwhite">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-6 h-6" viewBox="0 0 56 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 5H40C47.732 5 54 11.268 54 19V30C54 37.732 47.732 44 40 44H24.5L13.2 51.3C11.6 52.3 9.5 51.1 9.7 49.2L10.7 42.6C5.6 40.5 2 35.7 2 30V19C2 11.268 8.26801 5 16 5Z" fill="#FF6B35"/>
+                    <path d="M28 36.5V23.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M28 26C22.5 26 17.5 22.8 17.5 17C23.5 17 28 21 28 26Z" fill="#3CC47C" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <path d="M28 24C28 18 33 14 39.5 14C39.5 20.5 34.5 24 28 24Z" fill="#FFC93C" stroke="#FFFFFF" stroke-width="2.5"/>
+                  </svg>
+                  <span class="font-display font-black text-lg tracking-tight leading-none">
+                    <span style="color:#FF6B35">t</span><span style="color:#2FA8F5">a</span><span style="color:#3CC47C">l</span><span style="color:#FF5C9A">u</span><span style="color:#FF6B35">l</span><span style="color:#2FA8F5">u</span>
+                  </span>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-skyblue-soft text-navy font-display font-black text-xs flex items-center justify-center">
+                  T
+                </div>
+              </div>
 
-          <!-- Card 3: Ask a specialist -->
-          <div class="reveal bg-white rounded-[22px] p-6 border border-skyblue/25 shadow-warm">
-            <div class="w-12 h-12 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-            </div>
-            <h3 class="font-display font-extrabold text-lg text-navy mb-2" data-i18n="app_3_t">Ask a specialist</h3>
-            <p class="text-sm sm:text-[15px] text-navy-muted leading-relaxed" data-i18n="app_3_d">
-              Send a private question to the therapist who made the video.
-            </p>
-          </div>
+              <div class="px-4 pb-4 space-y-3.5">
+                <!-- Peach Greeting Card with Waving Cat-Smile Lulu (Matching photo_2026-11-28_20-22-33.jpg & 20-22-31.jpg) -->
+                <div class="bg-torange-soft rounded-[22px] p-4 flex items-center gap-3">
+                  <div class="w-20 h-20 shrink-0">
+                    <svg viewBox="0 0 220 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <ellipse cx="110" cy="202" rx="34" ry="6" fill="#1E2A4A" opacity="0.08"/>
+                      <!-- Left relaxed arm down -->
+                      <path d="M51 124C39 132 35 145 36 156" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                      <circle cx="36" cy="158" r="6.5" fill="#3D1E10"/>
+                      <!-- Right raised waving arm -->
+                      <g class="lulu-wave-arm">
+                        <path d="M167 116C181 106 185 90 184 77" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="184" cy="75" r="6.5" fill="#3D1E10"/>
+                      </g>
+                      <!-- Legs & Blue Boots -->
+                      <path d="M96 172L93 186" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                      <path d="M124 172L127 186" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                      <path d="M84 182H101V194C101 198.5 97 201 91 201H81C77.5 201 75 198.8 75 196C75 193.2 77.5 191.5 82 191.5H84V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                      <line x1="84" y1="186.5" x2="101" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                      <path d="M119 182H136V191.5H138C142.5 191.5 145 193.2 145 196C145 198.8 142.5 201 139 201H129C123 201 119 198.5 119 194V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                      <line x1="119" y1="186.5" x2="136" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                      <!-- Tangerine Body -->
+                      <circle cx="110" cy="116" r="62" fill="url(#luluGradHero)" stroke="#3D1E10" stroke-width="6.5"/>
+                      <ellipse cx="75" cy="86" rx="11" ry="6.5" transform="rotate(-32 75 86)" fill="#FFFFFF" opacity="0.88"/>
+                      <circle cx="88" cy="76" r="3.6" fill="#FFFFFF" opacity="0.88"/>
+                      <circle cx="96" cy="72" r="2.6" fill="#FFFFFF" opacity="0.88"/>
+                      <!-- Leaves & Stem -->
+                      <path d="M107 49C96 41 83 41 77 46C83 54 96 55 107 49Z" fill="#FFC93C" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                      <path d="M112 51C114 37 130 29 148 33C144 48 128 55 112 51Z" fill="#4CC950" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                      <path d="M110 58C110 49 107 42 102 37" stroke="#3D1E10" stroke-width="11" stroke-linecap="round"/>
+                      <path d="M110 58C110 49 107 42 102 37" stroke="#52C445" stroke-width="4.5" stroke-linecap="round"/>
+                      <!-- Rosy Cheeks -->
+                      <ellipse cx="74" cy="131" rx="14" ry="9" fill="#FF7B9C" opacity="0.55"/>
+                      <ellipse cx="146" cy="131" rx="14" ry="9" fill="#FF7B9C" opacity="0.55"/>
+                      <!-- Eyes -->
+                      <circle cx="86" cy="117" r="9.5" fill="#231109"/>
+                      <circle cx="89" cy="113" r="3.6" fill="#FFFFFF"/>
+                      <circle cx="134" cy="117" r="9.5" fill="#231109"/>
+                      <circle cx="137" cy="113" r="3.6" fill="#FFFFFF"/>
+                      <!-- Cute :3 Waving Cat-Smile -->
+                      <path d="M101 128C103 133 108 133 110 128C112 133 117 133 119 128" stroke="#3D1E10" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="font-display font-black text-lg text-navy leading-tight">Hello, Aigerim</h4>
+                    <p class="text-xs text-navy-muted mt-1 leading-snug">Every word is a step. Let’s try together.</p>
+                  </div>
+                </div>
 
-          <!-- Card 4: Find a speech therapist -->
-          <div class="reveal bg-white rounded-[22px] p-6 border border-skyblue/25 shadow-warm">
-            <div class="w-12 h-12 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <h3 class="font-display font-extrabold text-lg text-navy mb-2" data-i18n="app_4_t">Find a speech therapist</h3>
-            <p class="text-sm sm:text-[15px] text-navy-muted leading-relaxed" data-i18n="app_4_d">
-              Verified specialists in your city, with reviews and appointment requests.
-            </p>
-          </div>
+                <!-- White Today's Plan Card -->
+                <div class="bg-white rounded-[22px] p-4 shadow-warm border border-navy/5 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display font-black text-base text-navy">Today’s plan</span>
+                    <span class="bg-sunny-soft text-navy font-extrabold text-xs px-2.5 py-1 rounded-full">10 min</span>
+                  </div>
 
-          <!-- Card 5: Toy routines -->
-          <div class="reveal bg-white rounded-[22px] p-6 border border-skyblue/25 shadow-warm">
-            <div class="w-12 h-12 rounded-2xl bg-skyblue-soft text-skyblue-dark flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <h3 class="font-display font-extrabold text-lg text-navy mb-2" data-i18n="app_5_t">Toy routines</h3>
-            <p class="text-sm sm:text-[15px] text-navy-muted leading-relaxed" data-i18n="app_5_d">
-              Lulu reminds your child when it’s time to brush teeth, wash hands or go to bed.
-            </p>
-          </div>
+                  <div class="divide-y divide-navy/10 text-xs sm:text-sm">
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                      <span class="font-medium text-navy">Animal sounds: the cow</span>
+                      <span class="text-navy-light shrink-0">3 min</span>
+                    </div>
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                      <span class="font-medium text-navy">Say “water” while washing hands</span>
+                      <span class="text-navy-light shrink-0">4 min</span>
+                    </div>
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                      <span class="font-medium text-navy">Cucumber or carrot?</span>
+                      <span class="text-navy-light shrink-0">3 min</span>
+                    </div>
+                  </div>
 
-          <!-- Card 6: Weekly progress report -->
-          <div class="reveal bg-white rounded-[22px] p-6 border border-skyblue/25 shadow-warm">
-            <div class="w-12 h-12 rounded-2xl bg-grass-soft text-grass-dark flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <button type="button" onclick="startInteractiveDemo(); document.getElementById('demo-video').scrollIntoView({behavior:'smooth'});"
+                    class="w-full py-3 rounded-2xl bg-torange hover:bg-torange-hover text-navy font-display font-black text-sm flex items-center justify-center gap-2 shadow-torange cursor-pointer">
+                    <span>▶</span>
+                    <span>Continue lesson</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- App Bottom Navigation Bar -->
+              <div class="bg-white border-t border-navy/10 px-3 py-2 grid grid-cols-5 text-[10px] font-bold text-center text-navy-muted">
+                <div class="flex flex-col items-center text-torange">
+                  <span class="px-2.5 py-1 rounded-xl bg-torange-soft mb-0.5">⌂</span>
+                  <span>Home</span>
+                </div>
+                <div class="flex flex-col items-center py-1">
+                  <span class="mb-0.5">▷</span>
+                  <span>Learn</span>
+                </div>
+                <div class="flex flex-col items-center py-1">
+                  <span class="mb-0.5">↗</span>
+                  <span>Progress</span>
+                </div>
+                <div class="flex flex-col items-center py-1">
+                  <span class="mb-0.5">♡</span>
+                  <span>Toy</span>
+                </div>
+                <div class="flex flex-col items-center py-1">
+                  <span class="mb-0.5">🩺</span>
+                  <span>Specialists</span>
+                </div>
+              </div>
             </div>
-            <h3 class="font-display font-extrabold text-lg text-navy mb-2" data-i18n="app_6_t">Weekly progress report</h3>
-            <p class="text-sm sm:text-[15px] text-navy-muted leading-relaxed" data-i18n="app_6_d">
-              See new words and progress, download a PDF and share it with your therapist.
-            </p>
           </div>
         </div>
 
         <div class="mt-10 text-center reveal">
-          <button type="button" onclick="openOrderModal('Starter Kit — $69', 'inside_app_start_today')"
+          <button type="button" onclick="openOrderModal('Starter Kit — $69 ($55 Launch Offer)', 'inside_app_start_today')"
             class="btn-tactile w-full sm:w-auto bg-torange hover:bg-torange-hover text-navy font-display font-black text-lg px-9 py-3.5 rounded-2xl shadow-torange cursor-pointer"
             data-i18n="app_cta">
             Start today
@@ -685,7 +896,7 @@
               src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1200&q=80"
               alt="Mother and child smiling during cozy playtime at home"
               class="w-full h-full object-cover"
-              onerror="this.onerror=null;this.src='https://placehold.co/1200x675/FFE5D9/1E2A4A?text=How+a+Day+with+Talulu+Could+Look';"
+              onerror="this.onerror=null;this.src='https://placehold.co/1200x675/FFE8DC/1E2A4A?text=How+a+Day+with+Talulu+Could+Look';"
             />
             <div class="absolute inset-0 bg-navy/35"></div>
 
@@ -733,17 +944,17 @@
           </div>
         </div>
 
-        <div class="mt-7 bg-white rounded-[20px] p-5 sm:p-6 border border-navy/10 shadow-warm flex flex-col sm:flex-row items-center justify-between gap-4 reveal">
+        <div class="mt-7 bg-white rounded-[22px] p-5 sm:p-6 border border-navy/10 shadow-warm flex flex-col sm:flex-row items-center justify-between gap-4 reveal">
           <p class="font-display font-extrabold text-lg text-navy text-center sm:text-left" data-i18n="video_questions">
             Questions? Write to us on WhatsApp or Telegram
           </p>
           <div class="flex flex-col sm:flex-row w-full sm:w-auto gap-3">
-            <a href="https://wa.me/77000000000?text=Hello%20Talulu!%20I%20have%20a%20question%20about%20the%20smart%20speech%20toy." target="_blank" rel="noopener"
+            <a href="https://wa.me/www_y2k?text=Hello%20Talulu!%20I%20have%20a%20question%20about%20the%20smart%20speech%20toy." target="_blank" rel="noopener"
               onclick="trackEvent('video_whatsapp')"
               class="btn-tactile w-full sm:w-auto bg-grass hover:bg-grass-dark text-navy font-display font-extrabold px-6 py-3 rounded-2xl flex items-center justify-center gap-2 shadow-xs">
               <span>WhatsApp</span>
             </a>
-            <a href="https://t.me/talulu_family" target="_blank" rel="noopener"
+            <a href="https://t.me/www_y2k" target="_blank" rel="noopener"
               onclick="trackEvent('video_telegram')"
               class="btn-tactile w-full sm:w-auto bg-skyblue-soft hover:bg-skyblue text-navy font-display font-extrabold px-6 py-3 rounded-2xl flex items-center justify-center gap-2">
               <span>Telegram</span>
@@ -994,9 +1205,9 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- BLOCK 10: SAFETY AND PRIVACY (Sky Blue #2FA8F5 / #DDF1FE)             -->
+    <!-- BLOCK 10: SAFETY AND PRIVACY (Sky Blue #2FA8F5 / #E4F4FE)             -->
     <!-- ===================================================================== -->
-    <section class="py-16 sm:py-22 px-4 sm:px-6 bg-skyblue-soft/55">
+    <section class="py-16 sm:py-22 px-4 sm:px-6 bg-skyblue-soft/65">
       <div class="max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-12 reveal">
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy tracking-tight" data-i18n="safety_title">
@@ -1062,7 +1273,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- BLOCK 11: PRICING                                                     -->
+    <!-- BLOCK 11: PRICING (With Celebrating Laugh-Closed Lulu Mascot)         -->
     <!-- ===================================================================== -->
     <section id="pricing" class="py-16 sm:py-22 px-4 sm:px-6 bg-white border-y border-navy/10">
       <div class="max-w-6xl mx-auto">
@@ -1102,7 +1313,7 @@
             </button>
           </div>
 
-          <!-- Card 2: Kit + 12 Months (Most Popular + Sunny Yellow Badge + celebrating lulu-laugh-closed.png) -->
+          <!-- Card 2: Kit + 12 Months (Most Popular + Sunny Yellow Badge + Laugh-Closed Lulu) -->
           <div class="reveal relative bg-warmwhite rounded-[24px] p-7 sm:p-8 border-2 border-torange shadow-warm-lg flex flex-col justify-between lg:-translate-y-2">
             <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-sunny text-navy font-display font-black text-xs uppercase tracking-wider px-4 py-1.5 rounded-full shadow-xs whitespace-nowrap" data-i18n="plan_popular_badge">
               Most popular
@@ -1116,16 +1327,33 @@
                     <span class="bg-sunny-soft text-navy font-extrabold text-xs px-2.5 py-1 rounded-full border border-sunny" data-i18n="plan_2_save">save $9</span>
                   </div>
                 </div>
-                <!-- Celebrating Lulu Mascot (lulu-laugh-closed.png) -->
-                <div class="w-16 h-16 shrink-0 -mt-1">
-                  <img src="Mascot_Lulu/PNG/lulu-laugh-closed.png" alt="Lulu celebrating" class="w-full h-full object-contain"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none" viewBox="0 0 80 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="40" cy="44" r="28" fill="#FF6B35" stroke="#1E2A4A" stroke-width="3"/>
-                    <path d="M40 16C40 9 49 5 56 7C54 14 48 17 40 16Z" fill="#3CC47C" stroke="#1E2A4A" stroke-width="2.5"/>
-                    <path d="M27 39C29 36 33 36 35 39" stroke="#1E2A4A" stroke-width="3" stroke-linecap="round" fill="none"/>
-                    <path d="M45 39C47 36 51 36 53 39" stroke="#1E2A4A" stroke-width="3" stroke-linecap="round" fill="none"/>
-                    <path d="M31 48C34 56 46 56 49 48Z" fill="#FF5C9A" stroke="#1E2A4A" stroke-width="2.5"/>
+                <!-- Celebrating Laugh-Closed Lulu Mascot -->
+                <div class="w-18 h-18 shrink-0 -mt-1">
+                  <svg viewBox="0 0 220 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M52 114C37 104 34 89 35 77" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="35" cy="75" r="7" fill="#3D1E10"/>
+                    <path d="M168 114C183 104 186 89 185 77" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="185" cy="75" r="7" fill="#3D1E10"/>
+                    <path d="M96 172L93 186" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M124 172L127 186" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M84 182H101V194C101 198.5 97 201 91 201H81C77.5 201 75 198.8 75 196C75 193.2 77.5 191.5 82 191.5H84V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                    <line x1="84" y1="186.5" x2="101" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                    <path d="M119 182H136V191.5H138C142.5 191.5 145 193.2 145 196C145 198.8 142.5 201 139 201H129C123 201 119 198.5 119 194V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                    <line x1="119" y1="186.5" x2="136" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                    <circle cx="110" cy="116" r="62" fill="url(#luluGradHero)" stroke="#3D1E10" stroke-width="6.5"/>
+                    <ellipse cx="75" cy="86" rx="11" ry="6.5" transform="rotate(-32 75 86)" fill="#FFFFFF" opacity="0.88"/>
+                    <path d="M107 49C96 41 83 41 77 46C83 54 96 55 107 49Z" fill="#FFC93C" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M112 51C114 37 130 29 148 33C144 48 128 55 112 51Z" fill="#4CC950" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M110 58C110 49 107 42 102 37" stroke="#3D1E10" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M110 58C110 49 107 42 102 37" stroke="#52C445" stroke-width="4.5" stroke-linecap="round"/>
+                    <ellipse cx="74" cy="131" rx="14" ry="9" fill="#FF7B9C" opacity="0.55"/>
+                    <ellipse cx="146" cy="131" rx="14" ry="9" fill="#FF7B9C" opacity="0.55"/>
+                    <!-- Happy ^ ^ curved closed laughing eyes -->
+                    <path d="M77 118C80 110 92 110 95 118" stroke="#231109" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M125 118C128 110 140 110 143 118" stroke="#231109" stroke-width="5.5" stroke-linecap="round"/>
+                    <!-- Wide laughing mouth -->
+                    <path d="M95 127C104 130 116 130 125 127C125 138 118 144 110 144C102 144 95 138 95 127Z" fill="#3D1E10"/>
+                    <ellipse cx="110" cy="140" rx="5.5" ry="3" fill="#FF7B9C"/>
                   </svg>
                 </div>
               </div>
@@ -1173,8 +1401,8 @@
           </div>
         </div>
 
-        <!-- NEW Soft Green Box (#DCF5E7): Free Plan Always -->
-        <div class="mt-9 reveal bg-grass-soft rounded-[20px] p-5 sm:p-6 border border-grass/40 text-center max-w-4xl mx-auto">
+        <!-- Soft Green Box (#DCF5E7): Free Plan Always -->
+        <div class="mt-9 reveal bg-grass-soft rounded-[22px] p-5 sm:p-6 border border-grass/40 text-center max-w-4xl mx-auto">
           <p class="text-navy font-semibold text-base sm:text-[17px]" data-i18n="price_free_always">
             <strong class="font-display font-extrabold text-grass-dark">Free plan, always:</strong> basic toy features, 15 starter videos, weekly progress overview and the specialist directory.
           </p>
@@ -1197,7 +1425,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- BLOCK 12: FREE CHECKLIST LEAD MAGNET (with lulu-smile-closed.png)     -->
+    <!-- BLOCK 12: FREE CHECKLIST LEAD MAGNET (With Smile-Closed Lulu Mascot)   -->
     <!-- ===================================================================== -->
     <section id="free-checklist" class="py-16 sm:py-22 px-4 sm:px-6 bg-sunny-soft/50">
       <div class="max-w-4xl mx-auto">
@@ -1215,16 +1443,34 @@
                   Get age-by-age speech milestones (24, 30, 36, and 48 months) plus 5 gentle home games straight to your WhatsApp.
                 </p>
               </div>
-              <!-- Mascot Lulu (lulu-smile-closed.png) -->
-              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 self-start sm:self-center">
-                <img src="Mascot_Lulu/PNG/lulu-smile-closed.png" alt="Lulu mascot smiling" class="w-full h-full object-contain"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none" viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="50" cy="55" r="35" fill="#FF6B35" stroke="#1E2A4A" stroke-width="3.5"/>
-                  <path d="M50 20C50 11 61 6 70 9C68 17 60 21 50 20Z" fill="#3CC47C" stroke="#1E2A4A" stroke-width="3"/>
-                  <circle cx="38" cy="50" r="4" fill="#1E2A4A"/>
-                  <circle cx="62" cy="50" r="4" fill="#1E2A4A"/>
-                  <path d="M40 62C44 67 56 67 60 62" stroke="#1E2A4A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <!-- Sweet Smile-Closed Lulu Mascot -->
+              <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-start sm:self-center">
+                <svg viewBox="0 0 220 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M51 124C39 132 35 145 36 156" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="36" cy="158" r="6.5" fill="#3D1E10"/>
+                  <path d="M169 124C181 132 185 145 184 156" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="184" cy="158" r="6.5" fill="#3D1E10"/>
+                  <path d="M96 172L93 186" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M124 172L127 186" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M84 182H101V194C101 198.5 97 201 91 201H81C77.5 201 75 198.8 75 196C75 193.2 77.5 191.5 82 191.5H84V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                  <line x1="84" y1="186.5" x2="101" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                  <path d="M119 182H136V191.5H138C142.5 191.5 145 193.2 145 196C145 198.8 142.5 201 139 201H129C123 201 119 198.5 119 194V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                  <line x1="119" y1="186.5" x2="136" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                  <circle cx="110" cy="116" r="62" fill="url(#luluGradHero)" stroke="#3D1E10" stroke-width="6.5"/>
+                  <ellipse cx="75" cy="86" rx="11" ry="6.5" transform="rotate(-32 75 86)" fill="#FFFFFF" opacity="0.88"/>
+                  <circle cx="88" cy="76" r="3.6" fill="#FFFFFF" opacity="0.88"/>
+                  <path d="M107 49C96 41 83 41 77 46C83 54 96 55 107 49Z" fill="#FFC93C" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                  <path d="M112 51C114 37 130 29 148 33C144 48 128 55 112 51Z" fill="#4CC950" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                  <path d="M110 58C110 49 107 42 102 37" stroke="#3D1E10" stroke-width="11" stroke-linecap="round"/>
+                  <path d="M110 58C110 49 107 42 102 37" stroke="#52C445" stroke-width="4.5" stroke-linecap="round"/>
+                  <ellipse cx="74" cy="131" rx="14" ry="9" fill="#FF7B9C" opacity="0.55"/>
+                  <ellipse cx="146" cy="131" rx="14" ry="9" fill="#FF7B9C" opacity="0.55"/>
+                  <circle cx="86" cy="117" r="9.5" fill="#231109"/>
+                  <circle cx="89" cy="113" r="3.6" fill="#FFFFFF"/>
+                  <circle cx="134" cy="117" r="9.5" fill="#231109"/>
+                  <circle cx="137" cy="113" r="3.6" fill="#FFFFFF"/>
+                  <!-- Gentle closed curved smile -->
+                  <path d="M100 130C104 136 116 136 120 130" stroke="#3D1E10" stroke-width="5" stroke-linecap="round"/>
                 </svg>
               </div>
             </div>
@@ -1298,7 +1544,7 @@
     <!-- ===================================================================== -->
     <section id="for-specialists" class="py-16 sm:py-22 px-4 sm:px-6 bg-white border-y border-navy/10">
       <div class="max-w-6xl mx-auto">
-        <div class="reveal bg-skyblue-soft/55 rounded-[24px] p-7 sm:p-11 border border-skyblue/30 shadow-warm">
+        <div class="reveal bg-skyblue-soft/65 rounded-[24px] p-7 sm:p-11 border border-skyblue/30 shadow-warm">
           <div class="max-w-2xl mb-8">
             <span class="inline-block bg-white text-skyblue-dark font-extrabold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3 border border-skyblue/25" data-i18n="b2b_pill">
               For speech therapists & centers
@@ -1484,7 +1730,7 @@
         </div>
 
         <div class="mt-9 text-center reveal">
-          <a href="https://wa.me/77000000000?text=Hi%20Talulu!%20I%20have%20a%20question." target="_blank" rel="noopener"
+          <a href="https://wa.me/www_y2k?text=Hi%20Talulu!%20I%20have%20a%20question." target="_blank" rel="noopener"
             onclick="trackEvent('faq_whatsapp')"
             class="btn-tactile w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-grass-soft/60 text-navy font-display font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-2xl border-2 border-grass"
             data-i18n="faq_cta">
@@ -1495,27 +1741,53 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- BLOCK 15: FINAL CALL TO ACTION (lulu-laugh-open.png on #FFE5D9)       -->
+    <!-- BLOCK 15: FINAL CALL TO ACTION (Large Cheering Laugh-Open Lulu)       -->
     <!-- ===================================================================== -->
     <section class="pt-16 pb-10 sm:pt-24 sm:pb-12 px-4 sm:px-6 bg-torange-soft/65 border-t border-navy/10">
       <div class="max-w-6xl mx-auto">
         <div class="reveal bg-white rounded-[24px] overflow-hidden shadow-warm-lg border border-navy/10 grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left Visual Card: Mascot Lulu (lulu-laugh-open.png) on Soft Talulu Orange (#FFE5D9) -->
+          <!-- Left Visual Card: Exact Kawaii Lulu (laugh-open) on Soft Talulu Orange (#FFE8DC) -->
           <div class="lg:col-span-5 bg-torange-soft p-8 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
-            <div class="w-44 h-44 sm:w-56 sm:h-56 drop-shadow-md">
-              <img src="Mascot_Lulu/PNG/lulu-laugh-open.png" alt="Lulu laughing joyfully" class="w-full h-full object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <svg style="display:none" viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="70" cy="76" r="50" fill="#FF6B35" stroke="#1E2A4A" stroke-width="4.5"/>
-                <path d="M70 26C70 13 86 6 98 10C95 22 83 28 70 26Z" fill="#3CC47C" stroke="#1E2A4A" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M46 66C50 61 56 61 60 66" stroke="#1E2A4A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-                <path d="M80 66C84 61 90 61 94 66" stroke="#1E2A4A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-                <circle cx="43" cy="78" r="6.5" fill="#FF5C9A" opacity="0.6"/>
-                <circle cx="97" cy="78" r="6.5" fill="#FF5C9A" opacity="0.6"/>
-                <path d="M52 84C56 100 84 100 88 84Z" fill="#FF5C9A" stroke="#1E2A4A" stroke-width="4" stroke-linejoin="round"/>
+            <div class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-md">
+              <svg viewBox="0 0 220 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="110" cy="202" rx="36" ry="6.5" fill="#1E2A4A" opacity="0.09"/>
+                <path d="M52 114C37 104 34 89 35 77" stroke="#3D1E10" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="35" cy="75" r="6.5" fill="#3D1E10"/>
+                <path d="M168 114C183 104 186 89 185 77" stroke="#3D1E10" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="185" cy="75" r="6.5" fill="#3D1E10"/>
+                <path d="M96 172L93 186" stroke="#3D1E10" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M124 172L127 186" stroke="#3D1E10" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M84 182H101V194C101 198.5 97 201 91 201H81C77.5 201 75 198.8 75 196C75 193.2 77.5 191.5 82 191.5H84V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+                <line x1="84" y1="186.5" x2="101" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                <path d="M119 182H136V191.5H138C142.5 191.5 145 193.2 145 196C145 198.8 142.5 201 139 201H129C123 201 119 198.5 119 194V182Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+                <line x1="119" y1="186.5" x2="136" y2="186.5" stroke="#FFFFFF" stroke-width="3"/>
+                <circle cx="110" cy="116" r="62" fill="url(#luluGradHero)" stroke="#3D1E10" stroke-width="6"/>
+                <circle cx="148" cy="91" r="2.8" fill="#E5580C" opacity="0.65"/>
+                <circle cx="158" cy="112" r="2.5" fill="#E5580C" opacity="0.65"/>
+                <circle cx="140" cy="153" r="2.8" fill="#E5580C" opacity="0.65"/>
+                <circle cx="78" cy="147" r="2.8" fill="#E5580C" opacity="0.65"/>
+                <ellipse cx="75" cy="86" rx="11" ry="6.5" transform="rotate(-32 75 86)" fill="#FFFFFF" opacity="0.88"/>
+                <circle cx="88" cy="76" r="3.6" fill="#FFFFFF" opacity="0.88"/>
+                <circle cx="96" cy="72" r="2.6" fill="#FFFFFF" opacity="0.88"/>
+                <path d="M107 49C96 41 83 41 77 46C83 54 96 55 107 49Z" fill="#FFC93C" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M112 51C114 37 130 29 148 33C144 48 128 55 112 51Z" fill="#4CC950" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M117 48C125 42 134 39 143 38" stroke="#8CE88E" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M110 58C110 49 107 42 102 37" stroke="#3D1E10" stroke-width="11" stroke-linecap="round"/>
+                <path d="M110 58C110 49 107 42 102 37" stroke="#52C445" stroke-width="4.5" stroke-linecap="round"/>
+                <ellipse cx="74" cy="131" rx="15" ry="10" fill="url(#cheekGradHero)"/>
+                <path d="M68 133L71 128M73 133L76 128M78 133L81 128" stroke="#FF5C9A" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="146" cy="131" rx="15" ry="10" fill="url(#cheekGradHero)"/>
+                <path d="M140 133L143 128M145 133L148 128M150 133L153 128" stroke="#FF5C9A" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="86" cy="117" r="9.5" fill="#231109"/>
+                <circle cx="89" cy="113" r="3.6" fill="#FFFFFF"/>
+                <circle cx="134" cy="117" r="9.5" fill="#231109"/>
+                <circle cx="137" cy="113" r="3.6" fill="#FFFFFF"/>
+                <!-- Big Joyful Laughing Open Mouth -->
+                <path d="M94 126C104 129.5 116 129.5 126 126C126 138 119 145 110 145C101 145 94 138 94 126Z" fill="#3D1E10"/>
+                <ellipse cx="110" cy="140.5" rx="6" ry="3.2" fill="#FF7B9C"/>
               </svg>
             </div>
-            <div class="mt-4 bg-white/90 px-4 py-2 rounded-2xl text-sm font-extrabold text-navy shadow-xs">
+            <div class="mt-3 bg-white/95 px-4 py-2 rounded-2xl text-sm font-extrabold text-navy shadow-xs">
               “Yay! Let’s play and talk together!”
             </div>
           </div>
@@ -1599,18 +1871,16 @@
   <footer class="bg-navy text-white pt-14 pb-24 sm:pb-14 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/15">
-        <!-- Brand Logo (Logos/talulu-lockup-white.svg) + Slogan directly under -->
+        <!-- Brand Logo (White dark-background lockup) + Slogan directly under -->
         <div class="space-y-3">
-          <a href="#" class="inline-flex items-center" aria-label="Talulu Home">
-            <img src="Logos/talulu-lockup-white.svg" alt="Talulu" class="h-10 w-auto"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <span style="display:none" class="items-center gap-2.5">
-              <svg class="w-9 h-9 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M22 37C31.3888 37 39 29.8366 39 21C39 12.1634 31.3888 5 22 5C12.6112 5 5 12.1634 5 21C5 24.55 6.23 27.83 8.31 30.48L6.4 37.2L13.75 34.97C16.23 36.27 19.03 37 22 37Z" fill="#FF6B35"/>
-                <path d="M22 29V18M22 20.5C22 17.5 25.2 15.2 28.8 15.6C28.5 19.1 25.7 21 22 20.5ZM22 22.5C22 19.8 19 17.8 15.7 18.2C16 21.3 18.6 23 22 22.5Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span class="font-display font-black text-2xl tracking-tight text-white">talulu</span>
-            </span>
+          <a href="#" class="inline-flex items-center gap-2.5" aria-label="Talulu Home">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 56 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 5H40C47.732 5 54 11.268 54 19V30C54 37.732 47.732 44 40 44H24.5L13.2 51.3C11.6 52.3 9.5 51.1 9.7 49.2L10.7 42.6C5.6 40.5 2 35.7 2 30V19C2 11.268 8.26801 5 16 5Z" fill="#FFFFFF"/>
+              <path d="M28 36.5V23.5" stroke="#FF6B35" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M28 26C22.5 26 17.5 22.8 17.5 17C23.5 17 28 21 28 26Z" fill="#3CC47C" stroke="#FF6B35" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M28 24C28 18 33 14 39.5 14C39.5 20.5 34.5 24 28 24Z" fill="#FFC93C" stroke="#FF6B35" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="font-display font-black text-[28px] tracking-tight text-white leading-none">talulu</span>
           </a>
           <p class="font-display font-bold text-white/95 text-base" data-i18n="brand_slogan">
             Little voices, big futures.
@@ -1642,8 +1912,8 @@
         <div>
           <h4 class="font-display font-bold text-base mb-3 text-white" data-i18n="footer_contacts">Contacts</h4>
           <ul class="space-y-2 text-sm text-white/75">
-            <li><a href="https://wa.me/77000000000" target="_blank" rel="noopener" class="hover:text-sunny">WhatsApp: +7 (700) 000-00-00</a></li>
-            <li><a href="https://t.me/talulu_family" target="_blank" rel="noopener" class="hover:text-sunny">Telegram: @talulu_family</a></li>
+            <li><a href="https://wa.me/www_y2k" target="_blank" rel="noopener" class="hover:text-sunny">WhatsApp: @www_y2k</a></li>
+            <li><a href="https://t.me/www_y2k" target="_blank" rel="noopener" class="hover:text-sunny">Telegram: @www_y2k</a></li>
             <li><a href="mailto:hello@talulu.kz" class="hover:text-sunny">hello@talulu.kz</a></li>
             <li>Almaty & Astana, Kazakhstan</li>
           </ul>
@@ -1692,7 +1962,7 @@
         data-i18n="hero_cta_primary">
         Get my kit — $69
       </button>
-      <a href="https://wa.me/77000000000?text=Hello%20Talulu!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+      <a href="https://wa.me/www_y2k?text=Hello%20Talulu!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
         onclick="trackEvent('mobile_sticky_whatsapp')"
         class="w-12 h-12 rounded-2xl bg-grass-soft text-grass-dark flex items-center justify-center shrink-0 border border-grass/40">
         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
@@ -1703,12 +1973,12 @@
   <!-- Desktop Floating Messenger Corner Widget -->
   <div class="hidden sm:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
     <div id="messenger-menu" class="hidden flex-col gap-2 bg-white p-3 rounded-2xl shadow-warm-lg border border-navy/10 mb-1">
-      <a href="https://wa.me/77000000000?text=Hello%20Talulu!" target="_blank" rel="noopener"
+      <a href="https://wa.me/www_y2k?text=Hello%20Talulu!" target="_blank" rel="noopener"
         onclick="trackEvent('floating_whatsapp')"
         class="px-4 py-2.5 rounded-xl bg-grass-soft hover:bg-grass text-navy font-bold text-sm flex items-center gap-2 transition-colors">
         <span>WhatsApp</span>
       </a>
-      <a href="https://t.me/talulu_family" target="_blank" rel="noopener"
+      <a href="https://t.me/www_y2k" target="_blank" rel="noopener"
         onclick="trackEvent('floating_telegram')"
         class="px-4 py-2.5 rounded-xl bg-skyblue-soft hover:bg-skyblue text-navy font-bold text-sm flex items-center gap-2 transition-colors">
         <span>Telegram</span>
