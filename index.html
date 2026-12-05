@@ -140,11 +140,6 @@
       background: #FFFBF5;
     }
 
-    .btn-sky {
-      background: var(--sky);
-      color: #FFFFFF;
-    }
-
     .btn-sm {
       min-height: 40px;
       padding: 8px 16px;
@@ -395,7 +390,7 @@
     .hero-scene-box {
       background: linear-gradient(160deg, #FFFBF5 0%, #FFE5D9 100%);
       border-radius: 20px;
-      padding: 24px 18px 20px;
+      padding: 24px 18px 22px;
       text-align: center;
       position: relative;
     }
@@ -410,23 +405,36 @@
       border-radius: 18px;
       box-shadow: 0 8px 20px rgba(30, 42, 74, 0.1);
       border: 2px solid var(--bg-orange);
+      margin-bottom: 12px;
+    }
+
+    .lulu-hero-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0 8px;
+    }
+
+    .hero-scene-caption {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
       margin-bottom: 14px;
     }
 
     .floating-word-pill {
-      position: absolute;
-      right: -10px;
-      bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
       background: #FFFFFF;
       border: 2px solid var(--green);
       border-radius: 16px;
-      padding: 10px 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      padding: 9px 14px;
+      box-shadow: 0 8px 20px rgba(30, 42, 74, 0.1);
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .word-badge {
@@ -900,7 +908,7 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#how-it-works">How it works</a>
-        <a href="#proof">Results</a>
+        <a href="#proof">Pilot metrics</a>
         <a href="#pricing">Pricing</a>
         <a href="#specialists">For specialists</a>
         <a href="#faq">FAQ</a>
@@ -919,7 +927,7 @@
 
     <div class="mobile-menu" id="mobileMenu">
       <a href="#how-it-works">How it works</a>
-      <a href="#proof">Results</a>
+      <a href="#proof">Pilot metrics</a>
       <a href="#pricing">Pricing</a>
       <a href="#specialists">For specialists</a>
       <a href="#faq">FAQ</a>
@@ -933,7 +941,7 @@
         <div class="offer-badge">Launch offer: −20% for the first 100 families</div>
         <h1>Because they have so much to say.</h1>
         <p class="hero-sub">
-          A smart toy and parent app that turn everyday play into speech practice for children aged 2–4. Designed with speech therapists.
+          A smart toy and parent app that turn everyday play into speech practice for children aged 2–4. Developed with speech therapist guidance.
         </p>
         <div class="hero-cta-row">
           <a href="#pricing" class="btn btn-primary btn-mobile-full">Get my kit — $69</a>
@@ -942,7 +950,7 @@
         <p class="strike-offer"><s>$69</s> <strong>$55 for the first 100 families</strong></p>
 
         <div class="trust-strip">
-          <div class="trust-item"><span class="trust-dot"></span><span>Designed with speech therapists</span></div>
+          <div class="trust-item"><span class="trust-dot"></span><span>Developed with speech therapist guidance</span></div>
           <div class="trust-item"><span class="trust-dot"></span><span>No camera in the toy</span></div>
           <div class="trust-item"><span class="trust-dot"></span><span>Data protected</span></div>
           <div class="trust-item"><span class="trust-dot"></span><span>30-day money-back guarantee</span></div>
@@ -953,14 +961,71 @@
         <div class="hero-card">
           <div class="hero-scene-box">
             <div class="speech-bubble">“Lulu is hungry! Can you say ap-ple?”</div>
-            <div style="font-size: 64px; line-height: 1.1; margin: 8px 0;">🍊🧸</div>
-            <p style="font-weight: 700; font-size: 15px; color: var(--navy);">
-              Morning play on the rug · Warm natural light
-            </p>
-          </div>
-          <div class="floating-word-pill">
-            <span>Parent app</span>
-            <span class="word-badge">+5 new words this week</span>
+
+            <!-- Mascot Lulu (Tangerine with two-tone leaves, blush, and blue boots) -->
+            <div class="lulu-hero-wrap" aria-label="Lulu the tangerine mascot">
+              <svg width="170" height="175" viewBox="0 0 220 225" fill="none" role="img" aria-label="Lulu mascot">
+                <defs>
+                  <radialGradient id="luluBody" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#FFD15C"/>
+                    <stop offset="55%" stop-color="#FF8C24"/>
+                    <stop offset="100%" stop-color="#F25C19"/>
+                  </radialGradient>
+                </defs>
+                <!-- Arms -->
+                <path d="M46 116 C28 106, 26 88, 30 78" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="30" cy="76" r="7" fill="#3D1E10"/>
+                <path d="M174 116 C192 106, 194 88, 190 78" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="190" cy="76" r="7" fill="#3D1E10"/>
+                <!-- Legs -->
+                <line x1="94" y1="172" x2="90" y2="192" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                <line x1="126" y1="172" x2="130" y2="192" stroke="#3D1E10" stroke-width="6" stroke-linecap="round"/>
+                <!-- Sky-blue rain boots -->
+                <path d="M76 190 H98 V204 C98 209, 94 212, 88 212 H72 C67 212, 65 208, 67 204 C69 200, 74 199, 76 197 Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                <line x1="77" y1="196" x2="97" y2="196" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                <path d="M122 190 H144 V197 C146 199, 151 200, 153 204 C155 208, 153 212, 148 212 H132 C126 212, 122 209, 122 204 Z" fill="#2FA8F5" stroke="#3D1E10" stroke-width="5" stroke-linejoin="round"/>
+                <line x1="123" y1="196" x2="143" y2="196" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                <!-- Body -->
+                <circle cx="110" cy="116" r="64" fill="url(#luluBody)" stroke="#3D1E10" stroke-width="6.5"/>
+                <!-- Citrus pores -->
+                <circle cx="146" cy="90" r="2.8" fill="#E35314" opacity="0.55"/>
+                <circle cx="158" cy="112" r="2.5" fill="#E35314" opacity="0.55"/>
+                <circle cx="76" cy="148" r="2.8" fill="#E35314" opacity="0.55"/>
+                <circle cx="140" cy="152" r="2.6" fill="#E35314" opacity="0.55"/>
+                <!-- Specular highlight -->
+                <ellipse cx="75" cy="83" rx="10" ry="6.5" transform="rotate(-32 75 83)" fill="#FFFFFF" opacity="0.9"/>
+                <circle cx="89" cy="71" r="3.6" fill="#FFFFFF" opacity="0.9"/>
+                <circle cx="98" cy="67" r="2.5" fill="#FFFFFF" opacity="0.9"/>
+                <!-- Stem & Leaves -->
+                <path d="M107 52 C105 42, 102 36, 98 33" stroke="#3D1E10" stroke-width="9" stroke-linecap="round"/>
+                <path d="M107 52 C105 42, 102 36, 98 33" stroke="#5BC24B" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- Left small yellow leaf -->
+                <path d="M102 45 C88 36, 75 40, 72 46 C77 53, 91 53, 102 45 Z" fill="#FFC93C" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+                <!-- Right larger green leaf -->
+                <path d="M111 46 C120 31, 141 29, 152 34 C146 47, 128 53, 111 46 Z" fill="#5BC24B" stroke="#3D1E10" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M115 44 C126 39, 137 37, 147 36" stroke="#3D1E10" stroke-width="2" stroke-linecap="round"/>
+                <!-- Eyes -->
+                <circle cx="85" cy="114" r="10.5" fill="#2A140B"/>
+                <circle cx="88.5" cy="110" r="4" fill="#FFFFFF"/>
+                <circle cx="81.5" cy="118" r="1.8" fill="#FFFFFF"/>
+                <circle cx="135" cy="114" r="10.5" fill="#2A140B"/>
+                <circle cx="138.5" cy="110" r="4" fill="#FFFFFF"/>
+                <circle cx="131.5" cy="118" r="1.8" fill="#FFFFFF"/>
+                <!-- Blush -->
+                <ellipse cx="70" cy="131" rx="13" ry="7.5" fill="#FF6B9D" opacity="0.45"/>
+                <ellipse cx="150" cy="131" rx="13" ry="7.5" fill="#FF6B9D" opacity="0.45"/>
+                <!-- Mouth -->
+                <path d="M98 127 Q110 131 122 127 C121 138, 115 142, 110 142 C105 142, 99 138, 98 127 Z" fill="#4A1D12"/>
+                <ellipse cx="110" cy="138" rx="5.5" ry="3" fill="#FF7AA8"/>
+              </svg>
+            </div>
+
+            <p class="hero-scene-caption">Daily speech play on the rug</p>
+
+            <div class="floating-word-pill">
+              <span>Parent app</span>
+              <span class="word-badge">+5 new words this week</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1009,7 +1074,7 @@
           <div class="card-icon bg-soft-yellow">🍊</div>
           <h3>The toy with an AI chip</h3>
           <p style="color: var(--text-muted); margin-top: 8px;">
-            Listens, talks and praises every attempt; the chip moves to any of our toys, so progress is never lost. Swappable chip across Talulu characters.
+            Listens, talks and praises every attempt; the chip moves to any of our toys, so progress is never lost. Swappable chip across Talulu characters. Comes with 10 picture word cards — tap one on Lulu’s tummy and she names it.
           </p>
         </div>
         <div class="card">
@@ -1025,14 +1090,11 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
             <span class="card-icon bg-soft-green" style="margin-bottom:0;">🎮</span>
-            <span class="popular-tag" style="margin-bottom:0;">COMING 2027</span>
+            <span class="popular-tag" style="margin-bottom:0;">COMING SOON</span>
           </div>
           <h3>The speech game</h3>
           <p style="color: var(--text-muted); margin-top: 8px;">
-            Family avatars and short scenes that invite the child to repeat words.
-          </p>
-          <p style="font-weight: 700; font-size: 14px; color: var(--navy); margin-top: 10px;">
-            Included free for early kit owners.
+            Cartoon family characters and short scenes that invite the child to repeat words.
           </p>
         </div>
       </div>
@@ -1053,7 +1115,7 @@
         </div>
         <div class="card">
           <span class="step-num">2</span>
-          <p style="font-weight: 700;">Pick your child's first words with our therapist-made plan</p>
+          <p style="font-weight: 700;">Pick your child's first words with our therapist-guided plan</p>
         </div>
         <div class="card">
           <span class="step-num">3</span>
@@ -1131,47 +1193,47 @@
     <div class="container">
       <div class="section-header">
         <h2>How a day with Talulu could look</h2>
-        <p>75 seconds: morning play, parent app progress, and a speech therapist explaining why it works.</p>
+        <p>Under a minute: morning play, parent app progress, and a speech therapist explaining why it works.</p>
       </div>
       <div class="video-wrap">
-        <video src="./copy_549D822E-2524-480A-86FA-83FBD207C604.mp4" controls playsinline preload="metadata">
+        <video src="./talulu-demo.mp4" controls playsinline preload="metadata">
           Your browser does not support the video tag.
         </video>
         <div class="video-caption-bar">
           <span style="font-weight: 700; font-size: 15px;">Questions? Write to us on WhatsApp or Telegram</span>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="https://wa.me/www_y2k" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp (@www_y2k)</a>
-            <a href="https://t.me/www_y2k" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Telegram (@www_y2k)</a>
+            <a href="https://wa.me/998930796256" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>
+            <a href="https://t.me/hellotalulu" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Telegram (@hellotalulu)</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Why it works (Proof) -->
+  <!-- 7. What we'll measure in our pilot -->
   <section id="proof" style="background: var(--bg-green);">
     <div class="container">
       <div class="section-header">
-        <h2>Small daily practice beats one lesson a week.</h2>
-        <p>Daily repetition, praise for every attempt, no pressure, words chosen by speech therapists.</p>
+        <h2>What we’ll measure in our pilot</h2>
+        <p>Small daily practice beats one lesson a week: daily repetition, praise for every attempt, no pressure, and words selected with speech therapist guidance.</p>
       </div>
       <div class="grid-3">
         <div class="card">
-          <h3 style="font-size: 22px; color: #15803D;">Daily repetition</h3>
+          <h3 style="font-size: 21px; color: #15803D;">Daily play consistency</h3>
           <p style="color: var(--text-muted); margin-top: 8px; font-size: 15px;">
-            Short, natural moments woven into morning routines, snacks, and play instead of stressful drills.
+            How many minutes a day families naturally spend in short 5–10 minute speech-play sessions at home.
           </p>
         </div>
         <div class="card">
-          <h3 style="font-size: 22px; color: #15803D;">Praise for every attempt</h3>
+          <h3 style="font-size: 21px; color: #15803D;">New spoken word attempts</h3>
           <p style="color: var(--text-muted); margin-top: 8px; font-size: 15px;">
-            Warm encouragement helps children try sounds and words without fear of getting it wrong.
+            Weekly count of new target words and sound attempts logged by parents during play and NFC card tapping.
           </p>
         </div>
         <div class="card">
-          <h3 style="font-size: 22px; color: #15803D;">Therapist-selected words</h3>
+          <h3 style="font-size: 21px; color: #15803D;">Parent confidence at home</h3>
           <p style="color: var(--text-muted); margin-top: 8px; font-size: 15px;">
-            High-utility early words and sound play chosen with speech specialists for ages 2–4.
+            Whether step-by-step home videos and progress summaries reduce stress between speech therapy visits.
           </p>
         </div>
       </div>
@@ -1211,7 +1273,7 @@
               <td class="col-talulu">✓</td>
             </tr>
             <tr>
-              <td>Designed with speech therapists</td>
+              <td>Developed with speech therapist guidance</td>
               <td>✓</td>
               <td>Partly</td>
               <td>✕</td>
@@ -1316,9 +1378,9 @@
         </div>
         <div class="card">
           <div class="card-icon bg-soft-orange">🧸</div>
-          <h3>Certified toy safety</h3>
+          <h3>Built for toy safety</h3>
           <p style="color: var(--text-muted); font-size: 15px; margin-top: 6px;">
-            Hypoallergenic soft fabrics, designed to meet KC and EAC toy safety standards, securely enclosed electronics with no small parts.
+            Soft fabrics, securely enclosed electronics and no small parts. Designed to meet EAC toy safety rules (TR CU 008/2011) before launch.
           </p>
         </div>
       </div>
@@ -1338,9 +1400,9 @@
           <div>
             <h3>Starter kit</h3>
             <div class="price-big">$69</div>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">Toy + AI chip</p>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">Toy + AI chip + 10 word cards</p>
             <ul class="price-list">
-              <li>• Toy + swappable AI chip</li>
+              <li>• Toy + AI chip + 10 word cards</li>
               <li>• 30 days of Talulu Premium free</li>
               <li>• Guided early-word play</li>
               <li>• Basic toy features free forever</li>
@@ -1354,9 +1416,9 @@
             <span class="popular-tag">Most popular</span>
             <h3>Kit + 12 months</h3>
             <div class="price-big">$139 <span style="font-size:15px; font-weight:700; color:#15803D;">(save $9)</span></div>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">Toy + AI chip + full app for a year</p>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">Toy + AI chip + 10 word cards + full app for a year</p>
             <ul class="price-list">
-              <li>• Toy + swappable AI chip</li>
+              <li>• Toy + AI chip + 10 word cards</li>
               <li>• 12 months of full parent app</li>
               <li>• Weekly therapist video plans</li>
               <li>• Progress reports &amp; PDF exports</li>
@@ -1382,7 +1444,7 @@
       </div>
 
       <div class="always-free-box">
-        Free plan, always: basic toy features, 15 starter videos, weekly progress overview and the specialist directory.
+        Free plan, always: basic toy features, 5 starter videos, weekly progress overview and the specialist directory.
       </div>
 
       <p class="pricing-meta">
@@ -1457,7 +1519,7 @@
       </div>
       <div class="faq-list">
         <div class="faq-item open">
-          <button type="button" class="faq-q">From what age can my child use it? <span>+</span></button>
+          <button type="button" class="faq-q">From what age can my child use it? <span>−</span></button>
           <div class="faq-a">Talulu is designed for children aged 2–4 years with parent guidance.</div>
         </div>
         <div class="faq-item">
@@ -1488,11 +1550,11 @@
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q">What if my child doesn't like the toy? <span>+</span></button>
-          <div class="faq-a">Move the chip to another toy; we also offer a 30-day money-back guarantee.</div>
+          <div class="faq-a">Move the chip to another Talulu character (extra toy bodies from $19), or use our 30-day money-back guarantee.</div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q">Does it need the internet? <span>+</span></button>
-          <div class="faq-a">An internet connection is used to sync weekly plans, video lessons, and progress updates with the parent app.</div>
+          <div class="faq-a">Talking with Lulu needs Wi-Fi, because speech recognition runs on our secure server. Word cards work offline, and plans, videos and progress sync with the parent app.</div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q">How does delivery and payment work? Can I cancel anytime? <span>+</span></button>
@@ -1503,7 +1565,7 @@
       </div>
 
       <div class="center-cta">
-        <a href="https://wa.me/www_y2k" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-mobile-full">
+        <a href="https://wa.me/998930796256" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-mobile-full">
           Still have questions? Ask us on WhatsApp
         </a>
       </div>
@@ -1568,7 +1630,7 @@
           <p style="font-weight: 800; margin-bottom: 10px;">Menu</p>
           <ul class="footer-links">
             <li><a href="#how-it-works">How it works</a></li>
-            <li><a href="#proof">Results</a></li>
+            <li><a href="#proof">Pilot metrics</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#b2b">For specialists</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -1578,8 +1640,9 @@
         <div>
           <p style="font-weight: 800; margin-bottom: 10px;">Contacts</p>
           <ul class="footer-links">
-            <li><a href="https://wa.me/www_y2k" target="_blank" rel="noopener noreferrer">WhatsApp: @www_y2k</a></li>
-            <li><a href="https://t.me/www_y2k" target="_blank" rel="noopener noreferrer">Telegram: @www_y2k</a></li>
+            <li><a href="https://wa.me/998930796256" target="_blank" rel="noopener noreferrer">WhatsApp: +998 93 079 62 56</a></li>
+            <li><a href="https://t.me/hellotalulu" target="_blank" rel="noopener noreferrer">Telegram: @hellotalulu</a></li>
+            <li><a href="mailto:hellotalulu.team@gmail.com">hellotalulu.team@gmail.com</a></li>
             <li><a href="#safety">Privacy policy &amp; parental consent</a></li>
           </ul>
         </div>
@@ -1595,13 +1658,13 @@
   <!-- Mobile Sticky Bottom Bar -->
   <div class="mobile-sticky-bar">
     <a href="#pricing" class="btn btn-primary">Get my kit — $69</a>
-    <a href="https://wa.me/www_y2k" target="_blank" rel="noopener noreferrer" class="wa-circle-btn" aria-label="WhatsApp">WA</a>
+    <a href="https://wa.me/998930796256" target="_blank" rel="noopener noreferrer" class="wa-circle-btn" aria-label="WhatsApp">WA</a>
   </div>
 
   <!-- Desktop Floating Messenger -->
   <div class="desktop-messenger">
-    <a href="https://wa.me/www_y2k" target="_blank" rel="noopener noreferrer" class="float-msg-btn">WhatsApp · @www_y2k</a>
-    <a href="https://t.me/www_y2k" target="_blank" rel="noopener noreferrer" class="float-msg-btn">Telegram · @www_y2k</a>
+    <a href="https://wa.me/998930796256" target="_blank" rel="noopener noreferrer" class="float-msg-btn">WhatsApp · +998 93 079 62 56</a>
+    <a href="https://t.me/hellotalulu" target="_blank" rel="noopener noreferrer" class="float-msg-btn">Telegram · @hellotalulu</a>
   </div>
 
   <script>
